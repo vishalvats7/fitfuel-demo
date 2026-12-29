@@ -1,0 +1,18 @@
+/* S6 Benefits: three wide rows. Picture, title, sentence. */
+.benefits { padding-bottom: var(--section-space); background: var(--butter); }
+.benefits__rows { margin-inline: var(--gutter); border-bottom: 2px solid var(--ink); }
+.benefits__rows li { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 24px 0 28px; border-top: 2px solid var(--ink); }
+.benefits__rows img { width: min(100%, 240px); height: auto; margin-left: -8px; }
+.benefits__rows h3 { font-size: clamp(1.75rem, 3.4vw, 3.25rem); line-height: 1.1; letter-spacing: -.02em; }
+.benefits__rows p { max-width: 30em; font-size: var(--text-reading); line-height: 1.55; text-wrap: pretty; }
+
+@media (min-width: 640px) {
+  .benefits__rows li { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 8px clamp(24px, 3.4vw, 56px); padding: 20px 0; }
+  .benefits__rows img { grid-row: 1 / 3; align-self: center; width: min(100%, 300px); }
+  .benefits__rows h3 { align-self: end; }
+}
+@media (min-width: 1024px) {
+  .benefits__rows li { grid-template-columns: minmax(0, 300px) minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; padding: 24px 0; }
+  .benefits__rows img { grid-row: auto; }
+  .benefits__rows h3 { align-self: center; }
+}

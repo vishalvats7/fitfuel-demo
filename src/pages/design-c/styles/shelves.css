@@ -1,0 +1,64 @@
+/* Products: three shelves (PRD FR-C05). The picture above, dark words below, straight on the chalk. */
+.products { position: relative; z-index: 10; padding: var(--section-space) var(--gutter); background: var(--off-white); }
+.is-film .products { margin-top: -10svh; border-radius: clamp(28px, 4vw, 64px) clamp(28px, 4vw, 64px) 0 0; }   /* a sheet that covers the end of the film */
+.products > h2, .benefits > h2 { margin-left: -.03em; font-size: clamp(min(3rem, 13vw), 8.4vw, 9rem); }
+
+.shelf { container-type: inline-size; margin-top: clamp(56px, 7vw, 104px); }
+.shelf > h3 { margin-bottom: clamp(18px, 2vw, 28px); font-size: clamp(1.75rem, 3vw, 3rem); font-weight: 750; font-stretch: 112%; letter-spacing: -.035em; line-height: 1; }
+.shelf__row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+:is(.product-card, .card-skeleton) { display: flex; flex-direction: column; min-width: 0; }
+
+.product-card__media { position: relative; aspect-ratio: 1; overflow: hidden; background: var(--quiet); }
+.product-card__media img { width: 100%; height: 100%; object-fit: cover; }
+:is(.product-card, .card-skeleton):first-child .product-card__media { border-radius: 28px 0 0 28px; }
+:is(.product-card, .card-skeleton):last-child .product-card__media { border-radius: 0 28px 28px 0; }
+.product-card__second { position: absolute; inset: 0; padding: 13% 11% 11%; background: var(--quiet); opacity: 0; visibility: hidden; transition: opacity .2s, visibility 0s .2s; }
+.product-card__second img { object-fit: contain; filter: drop-shadow(0 14px 12px rgb(7 11 24 / .2)); }
+.is-pointed-at .product-card__second { opacity: 1; visibility: visible; transition-delay: 0s; }
+
+:is(.product-card, .card-skeleton) > :not(.product-card__media) { margin-right: clamp(16px, 2vw, 36px); }
+.product-card__name { margin-top: 18px; font-size: clamp(1.125rem, 1.45vw, 1.375rem); font-weight: 750; font-stretch: 106%; letter-spacing: -.025em; line-height: 1.12; text-wrap: balance; overflow-wrap: break-word; }
+.product-card .flavor-line { margin-top: 4px; }
+.product-card__flavor { font-weight: 600; }
+.product-card__description { margin-block: 8px 16px; color: var(--slate); font-size: .9375rem; line-height: 1.5; text-wrap: pretty; }
+.product-card .facts { margin-top: auto; }   /* size, amounts, price and button line up across a row */
+.product-card .facts li:last-child { border-bottom: 1px solid var(--edge); }
+.product-card .buy { padding-top: 16px; }
+.product-card .price { font-size: 1.25rem; }
+
+/* Loading: shapes of the same size. One message and one "Try again" for all three shelves (C05.7). */
+.has-no-products .product-card, .products[data-failed] .shelf { display: none; }
+.card-skeleton i { display: block; width: 72%; height: .75em; margin-top: 10px; border-radius: 6px; background: var(--placeholder); animation: breathe 1.2s ease-in-out 3 alternate; }
+.card-skeleton i:nth-of-type(1) { width: 78%; height: 1.2em; margin-top: 18px; }
+.card-skeleton i:nth-of-type(3) { width: 82%; height: 2.6em; margin-top: 14px; }
+.card-skeleton i:is(:nth-of-type(n + 4):nth-of-type(-n + 6)) { width: 60%; margin-top: 24px; }
+.card-skeleton i:nth-of-type(7) { width: 4.5rem; height: 1.25em; margin-top: 30px; }
+.card-skeleton i:nth-of-type(8) { width: 9rem; max-width: 80%; height: 48px; margin-top: 10px; border-radius: 999px; }
+.notice { margin-top: clamp(40px, 5vw, 72px); padding: clamp(28px, 5vw, 72px) clamp(20px, 5vw, 72px); border-radius: 28px; background: var(--quiet); }
+.notice h3 { font-size: clamp(min(1.75rem, 8vw), 3vw, 3rem); font-weight: 750; font-stretch: 112%; letter-spacing: -.035em; line-height: 1.05; }
+.notice p { margin-top: 12px; font-size: 1.0625rem; }
+.notice .btn { margin-top: 24px; }
+
+/* Columns follow the text size: rem grows with it, so large text gets fewer cards in a row */
+@container (max-width: 63.9rem) {
+  .shelf__row { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 48px; }
+  :is(.product-card, .card-skeleton):nth-child(odd) .product-card__media { border-radius: 28px 0 0 28px; }
+  :is(.product-card, .card-skeleton):nth-child(even) .product-card__media { border-radius: 0 28px 28px 0; }
+}
+@media (max-width: 560px) {
+  .shelf__row { column-gap: 14px; row-gap: 40px; }
+  .shelf__row > :nth-child(n) .product-card__media { border-radius: 20px; }
+  .shelf__row > :not(.product-card__media):nth-child(n) > * { margin-right: 0; }
+  .product-card__name { margin-top: 14px; font-size: 1.0625rem; }
+  .product-card .facts { font-size: .75rem; }
+  .product-card .facts li { padding: 6px 0; }
+  .product-card__second { padding: 22% 9% 9%; }
+  .product-card .buy { flex-direction: column; align-items: stretch; gap: 10px; }
+  .product-card .btn { padding: 0 12px; }
+  .card-skeleton i:nth-of-type(3) { height: 5.2em; }   /* the words need more lines here */
+  .card-skeleton i:is(:nth-of-type(n + 4):nth-of-type(-n + 6)) { margin-top: 42px; }
+  .badge { padding: 4px 9px; font-size: .75rem; }
+  .product-card__flavor { flex: 1 0 100%; }
+  .product-card .badge { margin-block: -2px 4px; }
+}
+@container (max-width: 17.5rem) { .shelf__row { grid-template-columns: minmax(0, 1fr); } }

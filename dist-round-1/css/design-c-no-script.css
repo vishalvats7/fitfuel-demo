@@ -1,0 +1,34 @@
+/* Loaded only when JavaScript is off (FR-26). Controls that need it are hidden, and the links stand in the open. */
+.menu-button, .menu-art, .cart-button, .filters, .add-button, .bands, .newsletter__form { display: none !important; }
+
+/* No script can fit the heading here, so with wider letter spacing it wraps */
+.hero .hero__line-1, .hero .hero__line-2 { width: auto; min-width: 0; margin-right: calc(var(--gutter) / -2); white-space: normal; overflow-wrap: anywhere; }
+
+@media (max-width: 767px) {
+  html { scroll-padding-top: 112px; }   /* the Header is two lines tall here */
+  .site-nav { position: static; flex-flow: row wrap; justify-content: center; gap: 0 8px; height: auto; margin-inline: auto; padding: 0; overflow: visible; background: none; color: inherit; visibility: visible; clip-path: none; }
+  .site-nav .util { min-height: 44px; white-space: nowrap; padding: 0 8px; font-size: .9375rem; font-weight: 600; line-height: 1.2; letter-spacing: normal; }
+}
+@media (max-width: 350px) { .site-nav { flex-grow: 1; margin-inline: calc(-1 * var(--gutter)); } }   /* the four links need the whole width to stay on one line at normal text size */
+
+/* Design C, when JavaScript is off: added to the shared styles/no-script.css. The opening is already the still version. The Header has room
+   for its links, but not for a menu, and it leaves with the page, because nothing here can measure how tall large text makes it. */
+.site-header { position: absolute; }
+.site-header__bar { flex-wrap: wrap; }
+.site-nav { position: static; display: flex; flex-wrap: wrap; max-height: none; margin: 0 0 0 auto; padding: 0; overflow: visible; background: none; box-shadow: none; visibility: visible; opacity: 1; transform: none; }
+.site-nav .util { display: inline-flex; min-height: 44px; padding: 0 9px; font-size: .9375rem; font-weight: 550; font-stretch: 100%; letter-spacing: 0; }
+.hero { padding-top: calc(var(--under-bar) + 24px); }
+html { scroll-padding-top: 24px; }
+.sellers .no-script-note { padding: 28px var(--gutter); color: #FFF; font-size: 1.125rem; }
+.products .no-script-note { padding: 24px 0 0; font-size: 1.125rem; }
+/* rem follows the browser's text size, so large text gets this on wide windows too: the Header takes as much height as it needs */
+@media (max-width: 52rem) {
+  .site-header { position: relative; inset: auto; margin: 0; padding: var(--bar-gap) var(--gutter) 0; background: var(--wall); }
+  .hero { padding-top: 24px; }
+}
+@media (max-width: 560px) {
+  .site-header__bar { padding: 8px 12px; }
+  .site-header .logo { flex: 0 0 auto; }
+  .site-nav { justify-content: space-between; width: 100%; margin: 0; }
+}
+@media (max-width: 350px) { .site-nav .util { padding: 0 5px; } }

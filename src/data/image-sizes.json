@@ -1,0 +1,375 @@
+{
+ "pack-slow-ember-chickpeas": {
+  "width": 713,
+  "height": 1040,
+  "widths": [
+   285,
+   499,
+   713
+  ]
+ },
+ "pack-jar-raid-peanut-butter-bites": {
+  "width": 1022,
+  "height": 632,
+  "widths": [
+   409,
+   715,
+   1022
+  ]
+ },
+ "pack-front-row-protein-bar": {
+  "width": 1078,
+  "height": 367,
+  "widths": [
+   431,
+   755,
+   1078
+  ]
+ },
+ "pack-blue-hour-energy-drink": {
+  "width": 388,
+  "height": 1059,
+  "widths": [
+   155,
+   272,
+   388
+  ]
+ },
+ "pack-tent-flap-trail-mix": {
+  "width": 924,
+  "height": 963,
+  "widths": [
+   370,
+   647,
+   924
+  ]
+ },
+ "pack-night-market-edamame": {
+  "width": 440,
+  "height": 1073,
+  "widths": [
+   176,
+   308,
+   440
+  ]
+ },
+ "pack-bakery-window-protein-bar": {
+  "width": 928,
+  "height": 447,
+  "widths": [
+   371,
+   650,
+   928
+  ]
+ },
+ "pack-last-log-protein-bars": {
+  "width": 1100,
+  "height": 275,
+  "widths": [
+   440,
+   770,
+   1100
+  ]
+ },
+ "pack-sunday-drive-protein-bars": {
+  "width": 712,
+  "height": 1014,
+  "widths": [
+   285,
+   498,
+   712
+  ]
+ },
+ "pack-second-sunset-energy-drink": {
+  "width": 448,
+  "height": 1081,
+  "widths": [
+   179,
+   314,
+   448
+  ]
+ },
+ "pack-screen-door-energy-drink": {
+  "width": 1072,
+  "height": 776,
+  "widths": [
+   429,
+   750,
+   1072
+  ]
+ },
+ "pack-cold-front-energy-drink": {
+  "width": 352,
+  "height": 901,
+  "widths": [
+   141,
+   246,
+   352
+  ]
+ },
+ "view-slow-ember-chickpeas": {
+  "width": 1000,
+  "height": 1250,
+  "widths": [
+   420,
+   660,
+   1000
+  ]
+ },
+ "view-jar-raid-peanut-butter-bites": {
+  "width": 1000,
+  "height": 1250,
+  "widths": [
+   420,
+   660,
+   1000
+  ]
+ },
+ "view-front-row-protein-bar": {
+  "width": 1000,
+  "height": 1250,
+  "widths": [
+   420,
+   660,
+   1000
+  ]
+ },
+ "view-blue-hour-energy-drink": {
+  "width": 1000,
+  "height": 1250,
+  "widths": [
+   420,
+   660,
+   1000
+  ]
+ },
+ "view-tent-flap-trail-mix": {
+  "width": 1000,
+  "height": 1250,
+  "widths": [
+   420,
+   660,
+   1000
+  ]
+ },
+ "view-night-market-edamame": {
+  "width": 1000,
+  "height": 1250,
+  "widths": [
+   420,
+   660,
+   1000
+  ]
+ },
+ "view-bakery-window-protein-bar": {
+  "width": 1000,
+  "height": 1250,
+  "widths": [
+   420,
+   660,
+   1000
+  ]
+ },
+ "view-last-log-protein-bars": {
+  "width": 1000,
+  "height": 1250,
+  "widths": [
+   420,
+   660,
+   1000
+  ]
+ },
+ "view-sunday-drive-protein-bars": {
+  "width": 1000,
+  "height": 1250,
+  "widths": [
+   420,
+   660,
+   1000
+  ]
+ },
+ "view-second-sunset-energy-drink": {
+  "width": 1000,
+  "height": 1250,
+  "widths": [
+   420,
+   660,
+   1000
+  ]
+ },
+ "view-screen-door-energy-drink": {
+  "width": 1000,
+  "height": 1250,
+  "widths": [
+   420,
+   660,
+   1000
+  ]
+ },
+ "view-cold-front-energy-drink": {
+  "width": 1000,
+  "height": 1250,
+  "widths": [
+   420,
+   660,
+   1000
+  ]
+ },
+ "hero-sunday-drive-protein-bars": {
+  "width": 702,
+  "height": 1000,
+  "widths": [
+   351,
+   527,
+   702
+  ]
+ },
+ "hero-blue-hour-energy-drink": {
+  "width": 366,
+  "height": 1000,
+  "widths": [
+   183,
+   275,
+   366
+  ]
+ },
+ "hero-tent-flap-trail-mix": {
+  "width": 924,
+  "height": 963,
+  "widths": [
+   462,
+   693,
+   924
+  ]
+ },
+ "hero-second-sunset-energy-drink": {
+  "width": 414,
+  "height": 1000,
+  "widths": [
+   207,
+   311,
+   414
+  ]
+ },
+ "hero-slow-ember-chickpeas": {
+  "width": 686,
+  "height": 1000,
+  "widths": [
+   343,
+   515,
+   686
+  ]
+ },
+ "band-slow-ember-chickpeas": {
+  "width": 1166,
+  "height": 1700,
+  "widths": [
+   490,
+   770,
+   1166
+  ]
+ },
+ "band-night-market-edamame": {
+  "width": 697,
+  "height": 1700,
+  "widths": [
+   293,
+   460,
+   697
+  ]
+ },
+ "band-front-row-protein-bar": {
+  "width": 1700,
+  "height": 579,
+  "widths": [
+   714,
+   1122,
+   1700
+  ]
+ },
+ "band-bakery-window-protein-bar": {
+  "width": 1700,
+  "height": 818,
+  "widths": [
+   714,
+   1122,
+   1700
+  ]
+ },
+ "band-blue-hour-energy-drink": {
+  "width": 623,
+  "height": 1700,
+  "widths": [
+   262,
+   411,
+   623
+  ]
+ },
+ "band-second-sunset-energy-drink": {
+  "width": 704,
+  "height": 1700,
+  "widths": [
+   296,
+   465,
+   704
+  ]
+ },
+ "benefit-flavors": {
+  "width": 1050,
+  "height": 705,
+  "widths": [
+   420,
+   693,
+   1050
+  ]
+ },
+ "benefit-pocket": {
+  "width": 1050,
+  "height": 705,
+  "widths": [
+   420,
+   693,
+   1050
+  ]
+ },
+ "benefit-numbers": {
+  "width": 1050,
+  "height": 705,
+  "widths": [
+   420,
+   693,
+   1050
+  ]
+ },
+ "about-bag": {
+  "width": 1736,
+  "height": 999,
+  "widths": [
+   694,
+   1146,
+   1736
+  ]
+ },
+ "cart-empty": {
+  "width": 688,
+  "height": 474,
+  "widths": [
+   344,
+   688
+  ]
+ },
+ "logo-light": {
+  "width": 480,
+  "height": 83,
+  "widths": [
+   480
+  ]
+ },
+ "logo-dark": {
+  "width": 600,
+  "height": 104,
+  "widths": [
+   600
+  ]
+ }
+}

@@ -1,0 +1,84 @@
+/* Design B: night violet, warm paper and one accent, the moon's yellow. New values for the shared styles, then what looks different.
+   --bar-h is the least height of the floating bar. --header-h is its real height: client/header.js raises it when large text needs more.
+   --under-bar is where the page starts below it. */
+:root {
+  --ink: #170A26;
+  --ink-hover: #3A2356;
+  --slate: #54485F;
+  --off-white: #F5F1EA;
+  --white: #F5F1EA;
+  --quiet: #E8E1D6;
+  --quiet-light: #E8E1D6;
+  --placeholder: #DDD4C7;
+  --edge: #D8CFC2;
+  --edge-strong: #82778A;
+  --moon: #FFE14A;
+  --moon-hover: #FFEC8A;
+  --night: #14071F;
+  --dusk: #2B104A;
+  --violet: #5E1A86;
+  --lilac: #D9C6EC;
+
+  --bar-gap: 12px;
+  --bar-h: 60px;
+  --header-h: var(--bar-h);
+  --under-bar: calc(var(--header-h) + 2 * var(--bar-gap));
+  --section-space: clamp(80px, 9vw, 152px);
+  --round: 28px;
+  --round-large: 36px;
+}
+@media (max-width: 767px) { :root { --bar-h: 56px; } }
+
+html { scroll-padding-top: var(--under-bar); }   /* whatever takes focus stops below the Header (06.2). Where links stop: end of sections.css */
+body { letter-spacing: -.01em; }
+main { container: none; }
+h1, h2, h3 { font-weight: 600; }
+h2 { font-size: min(clamp(2.5rem, 5.4vw, 5.25rem), 12.5vw); line-height: 1; letter-spacing: -.04em; }
+.section-heading { max-width: 12em; padding: 0; }
+.btn { font-weight: 600; letter-spacing: -.01em; }
+.thumb { border-radius: 16px; background: var(--quiet); }
+/* After a reload, the browser finds the place again by something near the top of the screen. A pack picture that has not loaded yet is
+   an empty box in the middle of its frame, not at the top, so the page would stop too low. */
+:is(.thumb, .product-card__media) { overflow-anchor: none; }
+
+/* The main button is yellow on night areas and dark on paper */
+:is(.scene, .newsletter) .btn { background: var(--moon); color: var(--ink); }
+:is(.scene, .newsletter) .btn:active { background: var(--moon-hover); }
+@media (hover: hover) { :is(.scene, .newsletter) .btn:hover { background: var(--moon-hover); } }
+:is(.scene, .newsletter, .site-footer) :focus-visible { outline-color: #FFF; box-shadow: 0 0 0 3px var(--ink); }
+
+/* The Header is a floating bar of paper, so the logo keeps its colors over any scene. Its shadow deepens when the page scrolls. */
+.site-header { position: fixed; inset: var(--bar-gap) clamp(12px, 1.6vw, 24px) auto; background: none; }
+.is-locked .site-header { right: calc(clamp(12px, 1.6vw, 24px) + var(--scrollbar, 0px)); }
+.site-header::after { inset: 0; z-index: -1; height: auto; border-radius: 30px; background: none; box-shadow: 0 8px 24px -10px rgb(20 7 31 / .75); transform: none; opacity: .4; transition: opacity var(--slow); }
+.site-header.is-scrolled::after { opacity: 1; }
+.site-header__bar { min-height: var(--bar-h);   /* not --header-h: the bar would then hold itself open at its tallest */
+  padding: 0 8px 0 clamp(16px, 1.8vw, 26px); border-radius: 30px; background: var(--off-white); }
+.site-header .util { font-size: .9375rem; }
+.cart-button { margin-right: 0; }
+
+@media (max-width: 767px) {
+  .site-header__bar { padding: 0 6px 0 16px; }
+  .site-nav { top: calc(100% + 8px); height: auto; max-height: calc(100dvh - var(--under-bar) - 8px); padding: 12px 0; border-radius: var(--round); }
+  .is-menu-open .site-nav { clip-path: inset(0 round var(--round)); }
+  .site-header .site-nav .util { min-height: 64px; font-size: min(2rem, (100vw - 24px - 2 * var(--gutter)) / 4.4); font-weight: 600; }   /* 4.4: the longest word, Reviews, fits */
+  .site-nav .menu-art { display: none; }
+}
+/* "Close" is longer than "Menu". With a number on the cart, small phones have no room for all the space between the buttons too. */
+@media (max-width: 411px) {
+  .is-menu-open .site-header__bar:has(.cart-button__count:not([hidden])) { gap: 0; }
+  .is-menu-open .site-header__bar:has(.cart-button__count:not([hidden])) .menu-button { --side: 5px; }
+}
+/* Behind the open menu the page is out of reach, so it dims. A tap there closes the menu. */
+.menu-scrim { position: fixed; inset: 0; z-index: 19; background: rgb(20 7 31 / .5); visibility: hidden; opacity: 0; transition: opacity var(--slow), visibility 0s var(--slow); }
+.site-header.is-menu-open ~ .menu-scrim { visibility: visible; opacity: 1; transition-delay: 0s; }
+@media (max-width: 350px) { .site-header__bar { padding-left: 12px; } .site-header .util { font-size: .875rem; } }
+
+/* Cart */
+.cart-drawer { border-radius: var(--round) 0 0 var(--round); }
+.cart-drawer::backdrop { background: rgb(20 7 31 / .55); }
+.cart-line__limit { border-radius: 14px; }
+.cart-loading i { border-radius: 16px; }
+.cart-drawer__end { border-top: 1px solid var(--edge); }
+.toast { top: calc(var(--under-bar) + 4px); box-shadow: 0 0 0 1px rgb(255 255 255 / .3), 0 12px 28px -8px rgb(20 7 31 / .6); }   /* the thin line shows its edge at night */
+@media (max-width: 767px) { .cart-drawer { border-radius: 0; } .toast { top: var(--under-bar); } }

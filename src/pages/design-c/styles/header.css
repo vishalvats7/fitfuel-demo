@@ -1,0 +1,43 @@
+/* S2 Header: a floating bar of chalk, so that the logo keeps its colors over any picture. The menu starts at 860 px. */
+.site-header { position: fixed; z-index: 20; inset: var(--bar-gap) var(--gutter) auto; }
+.is-locked .site-header { right: calc(var(--gutter) + var(--scrollbar, 0px)); }
+.site-header__bar {
+  display: flex; align-items: center; min-height: var(--bar-h); padding: 0 8px 0 24px; border-radius: 30px; background: var(--off-white);
+  box-shadow: 0 0 0 1px rgb(7 11 24 / .08), 0 12px 30px -14px rgb(7 11 24 / .45); transition: box-shadow .2s;
+}
+.is-scrolled .site-header__bar { box-shadow: 0 0 0 1px rgb(7 11 24 / .12), 0 14px 28px -16px rgb(7 11 24 / .55); }
+.site-header .icon, .menu-art, .menu-button { display: none; }
+.site-header .util { min-height: 44px; border-radius: 999px; line-height: 1.15; }
+.site-header .util:active { scale: .97; }
+
+.logo { flex: 0 1 auto; display: flex; align-items: center; min-width: 56px; min-height: 44px; font-weight: 800; font-size: 1.25rem; }
+.site-header .logo { max-width: 142px; }
+.site-header .logo img { width: 100%; height: auto; }
+
+.site-nav { display: flex; gap: 4px; margin-inline: auto 28px; }
+.site-nav .util { display: inline-flex; align-items: center; padding: 0 14px; font-weight: 550; transition: background-color .2s, scale .2s var(--ease); }
+@media (hover: hover) { .site-nav .util:hover, .menu-button:hover { background: var(--quiet); } }
+
+.cart-button { display: inline-flex; align-items: center; gap: 10px; flex: none; padding: 0 20px; background: var(--ink); color: var(--off-white); font-weight: 650; transition: background-color .2s, scale .2s var(--ease); }
+@media (hover: hover) { .cart-button:hover { background: var(--blue); } }
+.cart-button__count { min-width: 1.714em; padding: 0 6px; border-radius: 999px; background: var(--off-white); color: var(--ink); font-size: .875rem; font-weight: 650; line-height: 1.714; text-align: center; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 860px) {
+  .site-header__bar { gap: 4px; justify-content: flex-end; flex-wrap: wrap; padding-left: 20px; }
+  .site-header .logo { margin-right: auto; }
+  .menu-button { flex: none; display: block; padding: 0 20px; font-weight: 650; }
+  .site-nav { position: absolute; inset: calc(100% + 8px) 0 auto; display: grid; gap: 0; max-height: calc(100dvh - var(--under-bar) - 24px); margin: 0; padding: 10px; overflow: hidden auto; border-radius: 28px; background: var(--off-white);
+    box-shadow: 0 0 0 1px rgb(7 11 24 / .08), 0 24px 50px -18px rgb(7 11 24 / .5); visibility: hidden; opacity: 0; transform: translateY(-10px); transition: opacity .16s, transform .2s var(--ease), visibility 0s .2s; }
+  .is-menu-open .site-nav { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
+  .site-nav .util { display: flex; min-height: 56px; font-size: min(1.375rem, (100vw - 2 * var(--gutter) - 48px) / 4.6); font-weight: 700; font-stretch: 110%; letter-spacing: -.025em; }   /* 4.6: the longest word, Benefits, fits */
+}
+@media (max-width: 560px) {
+  .site-header__bar { padding-left: 18px; border-radius: 28px; }
+  .site-header .logo { flex: 1 1 56px; }   /* gives way before anything wraps */
+  .site-header .logo img { max-width: 112px; }
+  .menu-button { padding: 0 10px; }
+  .cart-button { gap: 8px; padding: 0 14px; }
+}
+/* "Close menu" is longer than "Menu". The logo steps aside for a moment rather than let the bar grow (06.3). */
+@media (max-width: 440px) { .is-menu-open .site-header__bar { gap: 0; } .is-menu-open .menu-button { padding: 0 6px; } }
+@media (max-width: 340px) { .is-menu-open .site-header__bar { padding-left: 10px; } }   /* room for a number of three digits */

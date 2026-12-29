@@ -1,0 +1,40 @@
+.menu-button, .menu-art, .cart-button, .filters, .add-button, .bands, .newsletter__form { display: none !important; }
+.hero .hero__line-1, .hero .hero__line-2 { width: auto; min-width: 0; margin-right: calc(var(--gutter) / -2); white-space: normal; overflow-wrap: anywhere; }
+@media (max-width: 767px) {
+html { scroll-padding-top: 112px; }
+.site-nav { position: static; flex-flow: row wrap; justify-content: center; gap: 0 8px; height: auto; margin-inline: auto; padding: 0; overflow: visible; background: none; color: inherit; visibility: visible; clip-path: none; }
+.site-nav .util { min-height: 44px; white-space: nowrap; padding: 0 8px; font-size: .9375rem; font-weight: 600; line-height: 1.2; letter-spacing: normal; }
+}
+@media (max-width: 350px) { .site-nav { flex-grow: 1; margin-inline: calc(-1 * var(--gutter)); } }
+.site-header { position: absolute; }
+.site-header__bar { flex-wrap: wrap; }
+.site-nav { position: static; display: flex; flex-wrap: wrap; max-height: none; margin: 0 0 0 auto; padding: 0; overflow: visible; background: none; box-shadow: none; visibility: visible; opacity: 1; transform: none; }
+.site-nav .util { display: inline-flex; min-height: 44px; padding: 0 9px; font-size: .9375rem; font-weight: 550; font-stretch: 100%; letter-spacing: 0; }
+.hero { padding-top: calc(var(--under-bar) + 24px); }
+html { scroll-padding-top: 24px; }
+.sellers .no-script-note { padding: 28px var(--gutter); color: #FFF; font-size: 1.125rem; }
+.products .no-script-note { padding: 24px 0 0; font-size: 1.125rem; }
+@media (max-width: 52rem) {
+.site-header { position: relative; inset: auto; margin: 0; padding: var(--bar-gap) var(--gutter) 0; background: var(--wall); }
+.hero { padding-top: 24px; }
+}
+@media (max-width: 560px) {
+.site-header__bar { padding: 8px 12px; }
+.site-header .logo { flex: 0 0 auto; }
+.site-nav { justify-content: space-between; width: 100%; margin: 0; }
+}
+@media (max-width: 350px) { .site-nav .util { padding: 0 5px; } }
+.site-header { position: absolute; inset: auto 0; height: auto; margin: var(--bar-gap) var(--gutter) 0; }
+@media (max-width: 52rem) { .site-header { position: relative; inset: auto; margin: 0; } }
+[data-product="slow-ember-chickpeas"]{--tint:#F9D2C2;--pack-w:0.56;--pack-h:0.817}
+[data-product="jar-raid-peanut-butter-bites"]{--tint:#ECD8B1;--pack-w:0.75;--pack-h:0.464}
+[data-product="front-row-protein-bar"]{--tint:#EAD7C3;--pack-w:0.81;--pack-h:0.276}
+[data-product="blue-hour-energy-drink"]{--tint:#E4D4F0;--pack-w:0.335;--pack-h:0.914}
+[data-product="tent-flap-trail-mix"]{--tint:#F7D0D8;--pack-w:0.66;--pack-h:0.688}
+[data-product="night-market-edamame"]{--tint:#D3DFBA;--pack-w:0.37;--pack-h:0.902}
+[data-product="bakery-window-protein-bar"]{--tint:#D6D8F3;--pack-w:0.76;--pack-h:0.366}
+[data-product="last-log-protein-bars"]{--tint:#EFD4D1;--pack-w:0.84;--pack-h:0.21}
+[data-product="sunday-drive-protein-bars"]{--tint:#C7E1C9;--pack-w:0.57;--pack-h:0.812}
+[data-product="second-sunset-energy-drink"]{--tint:#FBD1C6;--pack-w:0.385;--pack-h:0.929}
+[data-product="screen-door-energy-drink"]{--tint:#EBD7BA;--pack-w:0.75;--pack-h:0.543}
+[data-product="cold-front-energy-drink"]{--tint:#DADDB7;--pack-w:0.31;--pack-h:0.793}

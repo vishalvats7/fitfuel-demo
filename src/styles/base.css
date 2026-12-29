@@ -1,0 +1,54 @@
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: var(--header-h); }
+/* While the menu or the cart is open, the page behind it does not scroll or shift sideways */
+html.is-locked { overflow: hidden; }
+html.is-locked body { padding-right: var(--scrollbar, 0px); }
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: var(--off-white);
+  color: var(--ink);
+  font: 500 1rem/1.5 var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, p, ul, figure, blockquote { margin: 0; padding: 0; }
+h1, h2, h3 { font-weight: 800; text-wrap: balance; }
+h2 { font-size: min(clamp(2.5rem, 5.6vw, 5.5rem), 12.5vw); line-height: 1.05; letter-spacing: -.02em; }
+h3 { line-height: 1.15; letter-spacing: -.015em; overflow-wrap: break-word; }
+ul { list-style: none; }
+img, svg { display: block; }
+img.is-broken { opacity: 0; }   /* it failed: client/pictures.js */
+a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+button { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+
+[hidden] { display: none !important; }
+::selection { background: var(--ink); color: var(--off-white); }
+
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; box-shadow: 0 0 0 3px var(--off-white); }
+main:focus, h2:focus, h3:focus { outline: 0; }
+
+main { container: page / inline-size; }
+
+.icon { flex: none; width: 1.25em; height: 1.25em; }
+/* Parts that move as they come into view. Without this, the browser follows the movement and scrolls the page with it, so links stop short. */
+[data-enter] { overflow-anchor: none; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.section-heading { padding: var(--section-space) var(--gutter) clamp(32px, 3.4vw, 56px); }
+.no-script-note { padding: 0 var(--gutter) 8px; font-weight: 600; }
+
+/* A small pack picture on its product's tint: reviews and cart lines */
+.thumb { flex: none; display: grid; place-items: center; width: 72px; height: 88px; padding: 8px; background: var(--tint); }
+.thumb img { width: auto; min-width: 0; max-width: 100%; height: auto; min-height: 0; max-height: 100%; filter: drop-shadow(0 1px 2px rgb(11 11 11 / .3)); }
+
+/* Loading shapes: a soft pulse for 3.6 seconds, then still */
+@keyframes breathe { to { opacity: .55; } }
+
+.skip-link {
+  position: fixed; left: 12px; top: -12rem; z-index: 40;
+  padding: 14px 20px; border-radius: 24px;
+  background: var(--ink); color: var(--off-white); font-weight: 600;
+}
+.skip-link:focus { top: 12px; }

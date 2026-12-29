@@ -1,0 +1,18 @@
+/* S8 Customer Reviews: plain cards, the same white and edge as the product cards */
+.reviews { padding-bottom: var(--section-space); }
+.reviews__list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin-inline: var(--gutter); }
+@container page (min-width: 62rem) { .reviews__list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; } }
+
+.review, .review-skeleton { display: flex; flex-direction: column; height: 100%; padding: clamp(24px, 2.2vw, 32px); border: 1px solid var(--edge); background: var(--white); }
+.review__rating { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1rem; line-height: 1.4; }
+.review__stars { display: flex; gap: 2px; }
+.star { width: 20px; height: 20px; fill: currentColor; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
+.star--empty { fill: none; }
+.review blockquote { margin: 20px 0 28px; font-size: clamp(1.125rem, 1.4vw, 1.25rem); line-height: 1.5; text-wrap: pretty; }
+.review figcaption { display: flex; align-items: center; gap: 16px; margin-top: auto; color: var(--slate); font-size: var(--text-s); line-height: 1.4; }
+.review figcaption b { display: block; color: var(--ink); font-size: 1rem; }
+
+.review-skeleton i { display: block; margin-bottom: 16px; border-radius: 8px; background: var(--placeholder); animation: breathe 1.2s ease-in-out 3 alternate; }
+.review-skeleton i:nth-child(1) { width: 60%; height: 22px; }
+.review-skeleton i:nth-child(2) { height: 110px; }
+.review-skeleton i:nth-child(3) { width: 70%; height: 88px; }

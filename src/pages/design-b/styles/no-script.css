@@ -1,0 +1,60 @@
+/* Design B, when JavaScript is off: added to the shared styles/no-script.css. Nothing can be measured here, so the words, the moon and
+   the Header make room for each other by themselves, whatever the size of the words. */
+.lineup__links { display: none; }
+.lineup { min-height: 0; gap: 20px; padding-block: clamp(64px, 9vw, 120px) calc(clamp(64px, 9vw, 120px) + var(--round-large)); }
+/* No script can fit the largest words here, so with wider letter spacing they wrap */
+.opening h1 span { width: auto; white-space: normal; overflow-wrap: anywhere; }
+.site-footer__tagline { width: auto; white-space: normal; }
+
+/* --head: how much of the first screen the Header takes before the opening starts */
+.scene { --head: 0px; }
+.opening { --y: calc(.745 * var(--screen-min) - var(--head)); min-height: calc(var(--screen-min) - var(--head)); }
+
+/* Words beside the moon flow round its edge. Large text can push them down to the water, so the bright water stays near the moon, and
+   the deeper color under the words keeps white readable. */
+@media (min-width: 760px), (orientation: landscape) {
+  .opening, .opening__foot { display: block; }
+  .opening {
+    --top: max(var(--under-bar) + 24px, 15svh); padding-top: var(--top); padding-bottom: calc(clamp(20px, 3.4svh, 36px) + 32px + 1.5rem);
+    background:
+      linear-gradient(90deg, #8E33BE calc(var(--x) - var(--moon-r)), #B95BE0 calc(var(--x) - .4 * var(--moon-r))) 0 var(--y) / 100% var(--wave) no-repeat,
+      linear-gradient(transparent var(--y), #8E33BE 0 calc(var(--y) + 2 * var(--wave)), #74259F 0 calc(var(--y) + 3 * var(--wave)), var(--violet) 0),
+      radial-gradient(circle at var(--x) var(--y), var(--moon) calc(var(--moon-r) - 1px), transparent var(--moon-r)),
+      var(--violet);
+  }
+  .opening::before { content: ""; float: right; width: calc(.29 * (100% + 2 * var(--gutter)) - var(--gutter) + var(--moon-r) + 14px); height: calc(var(--y) - var(--top)); shape-outside: circle(calc(var(--moon-r) + 14px) at calc(var(--moon-r) + 14px) 100%); }
+  .opening .btn { vertical-align: top; }
+  .opening__tagline { position: absolute; bottom: clamp(20px, 3.4svh, 36px); }
+}
+/* Words above and below the moon: it stands on the bottom edge of the heading, which keeps room for it. The water starts there. */
+@media (max-width: 759px) and (orientation: portrait) {
+  .opening { isolation: isolate; padding-top: 1.6svh; background: var(--violet); }
+  .opening h1 { position: relative; min-height: calc(55.9svh - var(--head)); padding-bottom: calc(var(--moon-r) + 14px); }
+  .opening h1::before { content: ""; position: absolute; z-index: -1; bottom: 0; left: calc(50% - var(--moon-r)); width: calc(2 * var(--moon-r)); height: var(--moon-r); border-radius: var(--moon-r) var(--moon-r) 0 0; background: var(--moon); }
+  .opening h1::after { content: ""; position: absolute; z-index: -1; top: 100%; left: calc(-1 * var(--gutter)); width: 100vw; height: calc(3 * var(--wave)); background: linear-gradient(#B95BE0 33.33%, #8E33BE 0 66.67%, #74259F 0); }
+  .opening__foot { padding-top: calc(2 * var(--wave) + 7px); }
+}
+
+/* On phones the links stand under the logo. The Header takes its own space at the top of the page, then stays in view. */
+@media (max-width: 767px) {
+  :root { --under-bar: 124px; }
+  .site-header { position: sticky; inset: var(--bar-gap) auto auto; margin: var(--bar-gap) clamp(12px, 1.6vw, 24px); }
+  .site-header__bar { padding: 6px 12px; }
+  .site-nav { flex-wrap: wrap; justify-content: center; max-height: none; border-radius: 0; }
+  .site-header .site-nav .util { min-height: 44px; padding: 0 8px; font-size: .9375rem; }
+  .scene { --head: 124px; }
+  .scene::before { content: ""; position: absolute; inset: auto 0 100%; height: 20rem; background: var(--violet); }   /* the night behind the Header */
+  .opening { --top: 24px; --moon-r: min(43vw, 14svh); }
+}
+@media (max-width: 767px) and (orientation: landscape) {
+  .opening { --y: calc(.575 * var(--screen-min) - var(--head)); }
+  .opening__sentence { max-width: min(24em, .71 * (100% + 2 * var(--gutter)) - var(--gutter) - var(--moon-r)); }   /* the water is high here: the words end where the moon starts */
+}
+@media (min-width: 472px) and (max-width: 767px) { .scene { --head: 80px; } }   /* logo and links on one line */
+@media (max-width: 350px) { .site-nav { flex-grow: 0; gap: 0; margin-inline: auto; } .site-header .site-nav .util { font-size: .875rem; } }
+
+/* Where links stop. The links take a line more when the text is large, or its spacing wide, so there is room for that line.
+   In em, these widths follow the reader's text size. */
+@media (max-width: 767px) { html { scroll-padding-top: var(--under-bar); } :is(.products, .reviews) { scroll-margin-top: -76px; } }
+@media (max-width: 767px) and (max-width: 26em) { :root { --under-bar: 168px; } }
+@media (min-width: 768px) and (max-width: 25em) { :root { --header-h: 88px; } html { scroll-padding-top: var(--under-bar); } }

@@ -1,0 +1,25 @@
+/* S9 Newsletter */
+.newsletter { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px clamp(24px, 5vw, 96px); padding: var(--section-space) var(--gutter); background: var(--sky); }
+.newsletter__side > p { font-size: var(--text-reading); line-height: 1.55; text-wrap: pretty; }
+.newsletter__form { margin-top: 24px; }
+.newsletter__form label { display: block; margin-bottom: 8px; font-weight: 700; font-size: 1rem; line-height: 1.4; }
+.newsletter__row { display: flex; flex-wrap: wrap; gap: 12px; }
+.newsletter__row .btn { flex: 0 1 auto; }
+.newsletter__form input { flex: 1 1 min(15rem, 100%); min-width: 0; min-height: 52px; padding: 10px 22px; border: 2px solid var(--ink); border-radius: 26px; background: var(--white); color: var(--ink); font: 500 1rem/1.4 var(--font); caret-color: var(--blue); }
+.newsletter__form input[aria-invalid="true"] { border-color: var(--alert); }
+
+/* Room is kept for the message, so nothing moves when it appears */
+.newsletter__message { order: 1; flex: 1 0 100%; display: flex; align-items: flex-start; gap: 10px; min-height: 3em; margin-top: 4px; font-weight: 600; font-size: 1rem; line-height: 1.55; text-wrap: pretty; }
+.newsletter__message .icon { display: none; width: 24px; height: 24px; padding: 4px; border-radius: 50%; background: var(--ink); color: var(--white); stroke-width: 3.4; }
+.newsletter__message.is-error { color: var(--alert); }
+.newsletter__message.is-error .icon { background: var(--alert); }
+.newsletter__message.is-error .icon-alert, .newsletter__message.is-done .icon-check { display: block; }
+
+@media (max-width: 599px) {   /* phones: the message sits between the field and the button */
+  .newsletter__message { order: 0; min-height: 0; margin: 0; }
+  .newsletter__message:not(.is-error, .is-done) { margin-top: -12px; }
+}
+@media (min-width: 1024px) {
+  .newsletter { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .newsletter__side { padding-top: 10px; }
+}

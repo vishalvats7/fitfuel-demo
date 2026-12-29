@@ -1,0 +1,144 @@
+/* The opening (PRD FR-C01 to FR-C03). First its still version: ordinary parts, one after the other, that grow with their words. */
+.film { position: relative; background: var(--wall); }
+html:not(.is-film) .film { container-type: inline-size; }
+
+.hero { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px clamp(20px, 4vw, 56px); align-items: end; padding: calc(var(--under-bar) + 24px) var(--gutter) 0; color: #FFF; }
+.hero h1, .choose h2 { font-size: clamp(min(2.75rem, 15vw), 8vw, 8rem); }
+.hero h1 span { display: inline-block; }
+.when-tall { display: none; }
+.lede { max-width: 26rem; }
+.lede p { font-size: clamp(1rem, 1.25vw, 1.25rem); line-height: 1.4; font-weight: 500; text-wrap: pretty; }
+.lede .btn { margin-top: 20px; }
+.hero .tagline { margin-top: 18px; font-size: 1.0625rem; }
+.reel, .hero__front, .film__rail { display: none; }
+.hero__gym { order: 3; grid-column: 1 / -1; margin: 0 calc(-1 * var(--gutter)); }
+.hero__gym img { width: 100%; height: auto; aspect-ratio: 16 / 6.1; object-fit: cover; object-position: 50% 100%; mask-image: linear-gradient(transparent, #000 16%); }
+
+.stop { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); }
+.stop__still { position: relative; display: block; width: 100%; min-height: min(15rem, 60vw); max-height: 78svh; aspect-ratio: 5 / 4; }
+.stop__still img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+@container (max-width: 37.99rem) { .film-card h3 { font-size: clamp(min(1.75rem, 11vw), 8.2vw, 3.5rem); } }
+@container (min-width: 38rem) {
+  .hero { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); }
+  .stop { grid-template-columns: minmax(0, 1fr) minmax(0, 46%); }
+  .stop__still { aspect-ratio: auto; max-height: none; }
+  .stop[data-side="left"] { grid-template-columns: minmax(0, 46%) minmax(0, 1fr); }
+  .stop[data-side="left"] .stop__still { order: 2; }
+}
+
+.film-card { position: relative; display: flex; flex-direction: column; padding: clamp(24px, 3.4vw, 48px) clamp(20px, 3vw, 48px); outline-offset: -8px; background: var(--off-white); }
+.film-card__picture { position: relative; flex: 1 1 auto; aspect-ratio: 16 / 9; margin-bottom: clamp(16px, 2.6svh, 28px); overflow: hidden; border-radius: 24px; background: var(--quiet); }
+.film-card__picture img { width: 100%; height: 100%; object-fit: cover; }
+.film-card h3 { font-size: clamp(min(1.75rem, 11vw), 4.1vw, 4.5rem); font-stretch: 114%; letter-spacing: -.035em; line-height: 1; }
+.film-card .flavor-line { margin-top: 8px; }
+.film-card__flavor { font-size: 1.125rem; font-weight: 600; }
+:is(.film-card__category, .film-card__description) { color: var(--slate); }
+.film-card__description { max-width: 46ch; margin-top: 10px; text-wrap: pretty; }
+.film-card .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr)); gap: 0 14px; margin-top: clamp(12px, 2svh, 20px); }
+.film-card .facts li { padding: 10px 0 0; }
+.film-card .buy { margin-top: clamp(16px, 2.6svh, 28px); }
+.film-card .price { font-size: clamp(1.75rem, 2.5vw, 2.5rem); line-height: 1.55; }
+.film-card .btn { flex: 1 1 9rem; max-width: 260px; min-height: 56px; font-size: 1.0625rem; }
+.has-no-products .film-card { display: none; }
+
+.choose { position: relative; padding: clamp(56px, 9vw, 120px) var(--gutter); color: #FFF; }
+.choose h2 { margin-left: -.03em; }
+.piece { display: inline-block; overflow: hidden; margin: -.06em 0 -.14em; padding: .06em .06em .14em 0; vertical-align: bottom; }
+.piece > span { display: inline-block; }
+.choose ul { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.choose a { display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px; border-radius: 999px; background: var(--off-white); color: var(--ink); font-weight: 650; transition: background-color .2s, color .2s, scale .2s var(--ease); }
+@media (hover: hover) { .choose a:hover { background: var(--ink); color: var(--off-white); } }
+
+/* Composed: the words stand above the packs, inside one screen. The film always uses this.
+   --packs is the top edge of the highest pack in the picture, whatever the window. The picture covers the screen, so its height is --picture,
+   and that pack starts 9.63% of it above the middle. */
+.is-composed .hero { display: block; height: 100svh; padding: 0; overflow: hidden; }
+.is-composed :is(.hero, .choose) { --picture: max(100svh, 56.25vw); --packs: calc(50svh - .0963 * var(--picture)); --top: clamp(86px, 11.2svh, 124px); --type: min(11vw, (var(--packs) - var(--top)) / 1.725); }
+.is-composed .choose { --top: clamp(98px, 12.4svh, 140px); --type: min(8vw, 15svh); }
+.is-composed .hero__gym { position: absolute; inset: 0; margin: 0; }
+.is-composed :is(.hero__gym, .hero__front) img { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; object-position: 50% 50%; mask-image: none; }
+.is-composed .hero h1, .is-film .choose h2 { font-size: var(--type); }
+.is-composed .hero h1 { position: absolute; z-index: 2; left: var(--gutter); top: var(--top); margin-left: -.04em; }
+.is-composed .hero__front { display: block; position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.is-composed .lede { position: absolute; z-index: 4; right: var(--gutter); top: calc(var(--top) + 14px); width: min(23vw, 20rem); }
+
+/* The film: one screen that stays in place while the page scrolls past */
+.is-film .film { height: 1000svh; overflow: clip; }
+.is-film .film__pin { position: sticky; top: 0; height: 100svh; }
+.is-film .hero { position: static; height: auto; overflow: visible; }
+.is-film :is(.sellers, .stop) { display: contents; }
+.is-film .stop__still { display: none; }
+.is-film .film .btn { scroll-margin-bottom: -96px; }   /* html keeps 96px free for the message. Here nothing could move away from it, and the browser would move the film instead */
+.is-film .is-away { opacity: 0; pointer-events: none; }
+.is-film .reel { display: block; position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; visibility: hidden; }
+.is-film .reel.is-on { visibility: visible; }
+/* Out of sight until the script brings it in */
+.is-film .film-card { position: absolute; z-index: 5; top: 0; bottom: 0; width: clamp(400px, 41vw, 660px); padding: clamp(86px, 12.6svh, 100px) clamp(26px, 3vw, 48px) clamp(18px, 3.4svh, 38px); will-change: transform; }
+.is-film [data-side="left"] .film-card { left: 0; transform: translateX(-101%); }
+.is-film [data-side="right"] .film-card { right: 0; transform: translateX(101%); }
+.is-film .film-card__picture { flex: 1 1 120px; min-height: 110px; aspect-ratio: auto; }
+.is-film .film-card h3 { font-size: clamp(2.25rem, min(4.1vw, 7.4svh), 4.5rem); }
+.is-film .choose { position: absolute; left: 0; right: 0; top: var(--top); padding: 0 var(--gutter); }
+.is-film .choose h2 { position: relative; z-index: 2; }
+.is-film .choose ul { position: relative; z-index: 4; margin-top: clamp(14px, 2.6svh, 26px); }
+html.is-film:not(.is-ready) .choose { visibility: hidden; }
+.is-film .film__rail { display: block; position: absolute; z-index: 4; top: 50%; right: calc(var(--gutter) / 2); height: 30svh; translate: 0 -50%; opacity: 0; transition: opacity var(--slow); }
+/* Plain colors, and a fill that is only scaled: a gradient here made the first scroll stop for a quarter of a second */
+.film__rail i { position: absolute; right: 0; top: 0; width: 4px; height: 100%; overflow: hidden; border-radius: 4px; background: rgb(255 255 255 / .3); }
+.film__rail i::before { content: ""; position: absolute; inset: 0; background: #FFF; transform: scaleY(var(--fill, 0)); transform-origin: 0 0; will-change: transform; }
+
+@media (max-width: 1100px) {
+  .film-card .facts { grid-template-columns: 1fr; }
+  .film-card .facts li { padding: 7px 0; }
+}
+@media (max-width: 560px) { .film-card .buy .btn { flex: 1 1 auto; max-width: none; } }
+
+/* Tall windows have their own film, and cards that rise from the bottom */
+@media (max-aspect-ratio: 9/10) {
+  .hero__gym img { aspect-ratio: 1 / .95; }
+  .stop__still { aspect-ratio: 1; }
+  .film-card__picture, .film-card .badge { display: none; }
+  .is-film .film-card h3 { font-size: clamp(min(1.75rem, 11vw), 8.2vw, 3.5rem); }
+  .choose .piece { display: block; width: max-content; max-width: 100%; }
+  .choose ul { gap: 8px; margin-top: 16px; }
+  .choose a { min-height: 48px; padding: 0 17px; }
+
+  .is-composed .when-tall { display: inline; } .is-composed .when-wide { display: none; }
+  .is-composed :is(.hero, .choose) { --picture: max(100svh, 177.78vw); --packs: calc(50svh + .0273 * var(--picture)); --top: clamp(84px, 11.6svh, 200px); --type: min(17.6vw, 10svh); --rows: 2.76; }
+  .is-composed .lede { right: auto; left: var(--gutter); top: calc(var(--top) + var(--type) * var(--rows) + 20px); width: min(100% - 2 * var(--gutter), 420px); max-width: none; }
+  .is-composed .lede__act { display: flex; align-items: center; gap: 18px; margin-top: 14px; }
+  .is-composed .lede__act > * { margin-top: 0; }
+  .hero .tagline { font-size: 1rem; line-height: 1.2; }
+
+  .is-film .film { height: 860svh; }
+  .is-film .film__rail { display: none; }
+  .is-film .film-card { left: 0; right: 0; top: auto; width: auto; padding: 22px var(--gutter) max(18px, env(safe-area-inset-bottom)); border-radius: 28px 28px 0 0; }
+  .is-film [data-side] .film-card { transform: translateY(101%); }
+  .is-film .film-card::after { content: ""; position: absolute; inset: 100% 0 auto; height: calc(100lvh - 100svh); background: inherit; }   /* where a phone's address bar was, once it has slid away */
+  .is-film .film-card__description { font-size: .9375rem; line-height: 1.4; }
+}
+/* Short phones: two lines of heading instead of three, so that the button and tagline stay above the packs */
+@media (min-aspect-ratio: 48/100) and (max-aspect-ratio: 9/10) and (max-width: 600px) {
+  .is-composed .when-tall { display: none; } .is-composed .when-wide { display: inline; }
+  /* the free height above and below the words is shared evenly: 68px is the Header, about 145px the sentence and button */
+  .is-composed .hero { --type: 14.6vw; --rows: 1.84; --top: max(72px, (var(--packs) + 68px - 1.84 * var(--type) - 145px) / 2); }
+  .is-composed .lede { top: calc(var(--top) + var(--type) * var(--rows) + 10px); }
+  .is-composed .lede p { line-height: 1.32; }
+  .is-composed .lede .tagline { line-height: 1.2; }
+  .is-composed .lede__act { gap: 14px; margin-top: 12px; }
+  .is-film .choose { --top: 80px; --type: min(16.4vw, (var(--packs) - 80px - 80px) / 2.76); }
+  .is-film .choose ul { gap: 5px; margin-top: 14px; }
+  .is-film .choose a { padding: 0 11px; }
+}
+/* The smallest phones */
+@media (max-width: 340px) {
+  .is-composed .lede { top: calc(var(--top) + var(--type) * var(--rows) + 6px); }
+  .is-composed .lede__act { margin-top: 10px; } .is-composed .lede__act .btn { padding: 0 18px; } .hero .tagline { font-size: .875rem; }
+  .is-film .choose a { padding: 0 8px; font-size: .875rem; }
+  .is-film .film-card { padding-top: 16px; padding-bottom: 14px; }
+  .is-film .film-card__description { margin-top: 6px; line-height: 1.32; }
+  .is-film .film-card .facts { margin-top: 8px; font-size: .75rem; }
+  .is-film .film-card .facts li { padding: 5px 0; }
+  .is-film .film-card .buy { margin-top: 10px; }
+  .is-film .film-card .btn { min-height: 48px; }
+}

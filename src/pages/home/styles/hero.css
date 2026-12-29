@@ -1,0 +1,93 @@
+/* S3 Hero: the words are the bag.
+   --line-1 and --line-2 are the two letter sizes. Packs stand behind the letters and end inside the letter strokes.
+   --fit makes the letters smaller, only when they would not fit: client/fit.js sets it, for example for wider letter spacing.
+   A pack's height is the smaller of its share of --line-2 (--tall) and the room under "Stock your", so it never reaches the first line. */
+.hero {
+  --line-2: min(20.4vw, max(36svh - 12px, 17vw));
+  --line-1: calc(.425 * var(--line-2));
+  --fit: 1;
+  --below: .68;
+  --clearance: 14px;
+  position: relative; isolation: isolate; overflow: hidden;
+  display: flex; flex-direction: column;
+  min-height: min(var(--screen), var(--screen-max));
+  padding: clamp(18px, 3.2svh, 40px) var(--gutter) clamp(20px, 3.4svh, 40px);
+  background: var(--sky);
+}
+.hero__stage { position: relative; flex: 1 0 auto; display: flex; min-height: calc(.82 * var(--line-1) + 1.62 * var(--line-2)); }
+
+.hero__title { display: flex; flex-direction: column; justify-content: space-between; width: 100%; color: var(--blue); text-wrap: nowrap; }
+/* Each line is as wide as its words, so that client/fit.js can see when they do not fit */
+.hero__line-1, .hero__line-2 { position: relative; z-index: 2; width: max-content; min-width: calc(100% + .05em); white-space: nowrap; pointer-events: none; }
+.hero__line-1 { margin-left: -.05em; font-size: calc(var(--fit) * var(--line-1)); line-height: .94; letter-spacing: -.02em; }
+.hero__line-2 { margin-left: -.045em; min-width: calc(100% + .045em); font-size: calc(var(--fit) * var(--line-2)); line-height: 1.1; letter-spacing: -.025em; -webkit-text-stroke: .07em var(--sky); paint-order: stroke fill; }
+.hero__line-2 b { display: inline-block; font-weight: 800; }
+
+.hero__packs { position: absolute; z-index: 1; inset: 0 0 calc(var(--below) * var(--line-2)) 0; font-size: var(--line-2); container-type: size; }
+.hero__slot { position: absolute; inset-block: 0; display: flex; align-items: flex-end; justify-content: space-between; }
+.hero__slot--gym { left: .02em; width: 2.07em; }
+.hero__slot--bag { left: 2.67em; width: 1.545em; }
+
+.hero__pack { --first-line: .82; flex: none; height: min(var(--tall) * 1em, 100cqh - var(--first-line) * var(--line-1) - var(--clearance)); transition: transform .24s var(--ease); }
+.hero__pack img { width: auto; height: 100%; filter: drop-shadow(0 6px 7px rgb(22 58 92 / .36)); }
+.hero__pack--sunday { --tall: 1.02; }
+.hero__pack--blue { --tall: 1.18; }
+.hero__pack--tent { --tall: .81; --first-line: 1.1; margin-bottom: .028em; }
+.hero__slot--bag .hero__pack { --first-line: 0; --clearance: 0px; }
+.hero__pack--sunset { --tall: 1.55; }
+.hero__pack--ember { --tall: 1.2; }
+.hero__slot--gym .hero__pack--ember { display: none; }
+@media (hover: hover) { .hero__pack:hover { transform: translateY(-.045em); } }
+
+.hero__foot { display: flex; align-items: center; gap: 20px 32px; margin-top: clamp(12px, 2.4svh, 28px); }
+.hero__sentence { max-width: 21.5em; font-weight: 600; font-size: 1.0625rem; line-height: 1.45; text-wrap: balance; }
+.hero__tagline { margin-left: auto; font-weight: 600; font-size: 1rem; }
+
+@media (min-width: 1280px) { .hero__sentence { font-size: 1.3125rem; } .hero__tagline { font-size: 1.0625rem; } }
+@media (min-width: 1800px) { .hero__sentence { font-size: 1.75rem; } .hero__tagline { font-size: 1.25rem; } }
+
+/* Squarer windows: "Stock your" grows to the full width */
+@media (min-width: 600px) and (max-aspect-ratio: 29/20) {
+  .hero { --line-1: 17.1vw; --line-2: 20.4vw; }
+  .hero__stage { min-height: calc(1.03 * var(--line-1) + 1.5 * var(--line-2)); }
+  .hero__slot--bag { justify-content: space-evenly; }
+  .hero__slot--bag .hero__pack { --first-line: 1.03; --clearance: 14px; }
+  .hero__pack--sunset { --tall: 1.4; }
+  .hero__pack--ember { --tall: 1.3; }
+}
+/* Upright tablets: four larger packs, and the section takes its own height */
+@media (min-width: 600px) and (max-aspect-ratio: 1) {
+  .hero { min-height: 0; padding-block: 32px 36px; }
+  .hero__stage { min-height: calc(.82 * var(--line-1) + 14px + 2.43 * var(--line-2)); }
+  .hero__slot--bag { justify-content: space-between; }
+  .hero__pack--sunday { --tall: 1.6; }
+  .hero__pack--blue { --tall: 1.75; }
+  .hero__pack--tent { display: none; }
+  .hero__pack--sunset { --tall: 1.54; }
+  .hero__pack--ember { --tall: 1.15; order: -1; }
+  .hero__slot--bag .hero__pack--sunset { --first-line: .82; }
+  .hero__foot { margin-top: 28px; }
+}
+@media (min-width: 600px) and (max-width: 899px) {
+  .hero__foot { flex-wrap: wrap; }
+  .hero__sentence { flex: 1 1 20rem; }
+  .hero__tagline { width: 100%; margin: 0; }
+}
+
+/* Phones: "gym" and "bag." take a line each */
+@media (max-width: 599px) {
+  .hero { --line-1: 16vw; --line-2: clamp(35vw, 25svh - 30px, 42.5vw); --below: 1.65; --clearance: clamp(8px, 1.7svh, 16px); padding-block: clamp(12px, 2.4svh, 24px) 24px; }
+  .hero__stage { min-height: calc(.82 * var(--line-1) + var(--clearance) + 2.89 * var(--line-2)); }
+  .hero__line-2 { line-height: 1.01; }
+  .hero__line-2 b { display: block; }
+  .hero__slot--bag, .hero__pack--tent { display: none; }
+  .hero__slot--gym { left: 0; width: min(100%, 2.14em); }
+  .hero__slot--gym .hero__pack--ember { --tall: 1.08; --first-line: 1.03; display: block; }
+  .hero__pack--sunday { --tall: 1.04; --first-line: 1.03; order: 2; }
+  .hero__pack--blue { --tall: 1.32; order: -1; }
+  .hero__foot { flex-direction: column; align-items: flex-start; gap: clamp(12px, 2svh, 18px); margin-top: clamp(8px, 1.6svh, 16px); }
+  .hero__sentence { max-width: none; }
+  .hero__tagline { margin: 0; }
+}
+@media (max-width: 389px) { .hero__sentence { font-size: 1rem; } }
+@media (min-width: 412px) and (max-width: 599px) { .hero__sentence { font-size: 1.125rem; } }

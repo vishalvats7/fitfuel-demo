@@ -1,0 +1,90 @@
+/* What looks different in the parts that every design shares: words, buttons, the cart and its message */
+html { background: var(--wall); scroll-padding: calc(var(--under-bar) + 20px) 0 96px; overflow-anchor: none; }   /* 96px: what takes focus stays clear of the message at the bottom. Places are kept by client/place.js, not by the browser's guess */
+body { background: none; font-weight: 400; line-height: 1.55; }
+main { container: none; background: var(--off-white); }
+h2, h3, h4 { font-size: 1rem; }
+h4, blockquote { margin: 0; }
+h4:focus { outline: 0; }
+.ruler { position: fixed; top: 0; left: 0; width: 1rem; height: 100svh; visibility: hidden; pointer-events: none; }
+:focus-visible { outline-color: var(--blue); box-shadow: none; border-radius: 6px; }
+:is(.film, .site-footer) :focus-visible { outline-color: var(--off-white); }
+.film-card :focus-visible, .film-card:focus-visible { outline-color: var(--blue); }
+
+/* Wide, heavy, tight. The one word doing the work leans forward, as the logo does. */
+.display { font-weight: 800; font-stretch: 118%; letter-spacing: -.038em; line-height: .92; text-wrap: balance; }
+.display em { padding-right: .04em; font-style: italic; letter-spacing: -.04em; }
+.facts, .price { font-family: var(--numbers); font-variant-numeric: tabular-nums; }
+.facts { font-size: .8125rem; line-height: 1.45; letter-spacing: -.02em; }
+.facts li { padding: 8px 0; border-top: 1px solid var(--edge); }
+.price { font-weight: 600; letter-spacing: -.04em; }
+.buy { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.tagline { font-weight: 600; font-style: italic; font-stretch: 112%; letter-spacing: -.015em; }
+.tagline span { white-space: nowrap; }
+/* The flavor, and "Best Seller" beside it where there is room, or else below it */
+.flavor-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; }
+.badge { margin-block: -3px; padding: 5px 11px; border-radius: 4px; background: var(--quiet); font-size: .8125rem; font-weight: 650; line-height: 1.3; white-space: nowrap; }
+.sold-out { display: inline-flex; align-items: center; min-height: 48px; color: var(--slate); font-weight: 650; }
+
+/* One button shape (C06.3): blue on chalk, chalk on blue and dark areas */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; max-width: 100%; min-height: 48px; padding: 6px 24px; border-radius: 999px;
+  background: var(--blue); color: #FFF; font-weight: 650; font-size: 1rem; line-height: 1.2; letter-spacing: -.01em; text-align: center; white-space: nowrap;
+  transition: background-color var(--fast), color var(--fast), scale .2s var(--ease);
+}
+.btn:active, .choose a:active { scale: .97; transition-duration: var(--fast), var(--fast), .06s; }
+:is(.hero, .newsletter) .btn { background: var(--off-white); color: var(--ink); }
+@media (hover: hover) {
+  .btn:hover { background: var(--ink); }
+  .hero .btn:hover { background: var(--ink); color: var(--off-white); }
+  .newsletter .btn:hover { background: var(--blue); color: #FFF; }
+}
+
+/* Cart */
+.cart-drawer { --drawer-pad: 24px; width: min(100%, 460px); }
+.cart-drawer::backdrop { background: rgb(7 11 24 / .55); }
+.cart-drawer__top { min-height: 0; padding-block: 20px; border-bottom: 0; }
+.cart-drawer__top h2 { font-size: 2rem; font-stretch: 114%; letter-spacing: -.035em; line-height: 1; }
+.cart-drawer .util { font-weight: 650; transition: background-color var(--fast), color var(--fast), scale .2s var(--ease); }
+.cart-drawer .util:active { scale: .97; }
+.cart-drawer__top .util { margin-right: 0; min-height: 48px; padding: 6px 24px; border-radius: 999px; box-shadow: inset 0 0 0 1.5px var(--ink); }
+.cart-drawer__top .icon { display: none; }
+@media (hover: hover) { .cart-drawer__top .util:hover { background: var(--ink); color: var(--off-white); } }
+.cart-drawer .util:focus-visible { border-radius: 999px; }
+/* The picture on the left; then one line each for the name, the price, "Quantity", the buttons, the limit and the total */
+.cart-line { grid-template-columns: 84px minmax(0, 1fr) auto; gap: 4px 16px; padding: 18px 0; border: 0; border-top: 1px solid var(--edge); }
+.cart-line > div, .cart-line :is(.cart-line__quantity, .cart-line__total) { display: contents; }
+.cart-line .thumb { grid-row: 1 / span 6; width: 84px; height: 84px; padding: 0; background: none; }
+.cart-line .thumb img { filter: none; }
+.cart-line :is(h3, .cart-line__each, .cart-line__quantity > span, .cart-line__limit, .cart-line__total p) { grid-column: 2 / -1; margin: 0; font-size: 1rem; line-height: 1.55; letter-spacing: 0; }
+.cart-line h3 { font-size: 1.0625rem; font-weight: 700; line-height: 1.2; }
+.cart-line .cart-line__each { color: inherit; }
+.cart-line .cart-line__quantity > span { color: var(--slate); font-size: .9375rem; font-weight: 400; }
+.cart-line .cart-line__limit { grid-row: 5; margin-top: 4px; padding: 10px 14px; border-radius: 14px; font-size: .9375rem; line-height: 1.35; }
+.cart-line .cart-line__total p { grid-row: 6; font-weight: 400; }
+.cart-line__total b { font-weight: inherit; }
+.stepper { grid-column: 2; grid-row: 4; gap: 4px; border: 0; }
+.stepper button { border: 1.5px solid var(--edge); }
+.stepper .icon { width: 20px; height: 20px; }
+.stepper output { min-width: 28px; font-weight: 650; }
+.cart-line .cart-line__remove { grid-column: 3; grid-row: 4; margin: 0; padding: 0 6px; font-weight: 400; }
+@media (hover: hover) { .cart-line__remove:hover { background: var(--quiet); } }
+.cart-drawer__end { padding-top: 18px; border-top: 1px solid var(--edge); }
+.cart-drawer__end p { font-size: 1.25rem; font-weight: 650; }
+.cart-drawer__end p + p { margin-top: 0; color: inherit; font-weight: 400; }
+.cart-empty { display: block; min-height: 0; padding: 24px 0; text-align: left; }
+.cart-empty h3 { margin: 0; font-size: 1.5rem; font-weight: 700; letter-spacing: -.02em; }
+.cart-empty p { margin: 0 0 18px; font-size: 1rem; }
+.cart-loading i { height: 84px; border-radius: 14px; }
+/* Large text: Remove goes to its own line */
+@media (max-width: 21rem) { .cart-line { grid-template-columns: 64px minmax(0, 1fr); gap: 4px 12px; } .cart-line .thumb { width: 64px; } .cart-line .cart-line__remove { grid-column: 2; grid-row: auto; justify-self: start; min-height: 44px; margin-left: -6px; } .cart-line :is(.cart-line__limit, .cart-line__total p) { grid-row: auto; } }
+
+/* The message after Add to Cart. At the bottom where there is a mouse and room; 24vw is the space between a card's button on the left and
+   one on the right. On small windows the button that was just used is at the
+   bottom, and the message would cover it, so there it stands under the Header. */
+.toast {
+  inset: auto auto 20px 50%; width: max-content; max-width: max(24vw, 17rem); padding: 14px 22px; border-radius: 26px;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / .16), 0 18px 40px -16px rgb(7 11 24 / .6); font-weight: 550; line-height: 1.55;
+  translate: -50%; transform: translateY(90px); transition: opacity .2s, transform .3s var(--ease), visibility 0s .3s;
+}
+.toast .icon { display: none !important; }
+@media (max-width: 1199px), (max-aspect-ratio: 9/10) { .toast { inset: calc(var(--under-bar) + 8px) auto auto 50%; max-width: min(34rem, 100vw - 32px); transform: translateY(-14px); } }

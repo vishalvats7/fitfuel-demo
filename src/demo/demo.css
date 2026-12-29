@@ -1,0 +1,16 @@
+/* The public practice demo only: the note at the top, and three plain lines. Loaded last. */
+.demo-note { padding: 8px var(--gutter); background: var(--ink); color: var(--off-white); font-size: .875rem; font-weight: 550; line-height: 1.35; text-align: center; text-wrap: balance; }
+.demo-line { max-width: 40rem; margin-top: 20px; font-size: 1.0625rem; font-weight: 600; }
+.demo-footer { max-width: 62rem; margin-top: 32px; padding-top: 20px; border-top: 1px solid rgb(241 241 236 / .25); font-size: .9375rem; }
+.demo-footer p + p { margin-top: 10px; }
+.demo-footer a { text-decoration: underline; text-underline-offset: .2em; }
+
+/* The Header starts under the note and takes no room of its own. Once the note has scrolled away, it stays where it always is. */
+.site-header { position: sticky; inset: var(--bar-gap) auto auto; display: flow-root; height: 0; margin: var(--bar-gap) var(--gutter) calc(-1 * var(--bar-gap)); }
+.is-locked .site-header { right: auto; }
+.site-header__bar { position: relative; }
+@media (max-width: 860px) { .site-nav { max-height: calc(100dvh - var(--under-bar) - 5.5rem); } }   /* the menu also ends inside the window while the note shows */
+
+/* The first screen does not wait for the layout of everything below the opening, which takes a slow phone up to half a second.
+   It ends before the script measures anything (main.js). A reload, the back button and a link to a section never have it (returning.js). */
+html.is-film:not(.has-started) :is(.shelf, .product-card, .benefits, .reviews, .about, .site-footer):not(.is-sized) { content-visibility: auto; contain-intrinsic-height: 1000px; }

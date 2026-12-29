@@ -1,0 +1,62 @@
+/* S5 Products: a sheet of paper that slides over the night. Pictures on stone, words on the paper below. */
+.products { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 28px 48px; margin-top: calc(-1 * var(--round-large)); padding: var(--section-space) 0; overflow-x: clip; border-radius: var(--round-large) var(--round-large) 0 0; background: var(--off-white); }
+.products .section-heading { margin-left: var(--gutter); max-width: calc(100% - 2 * var(--gutter)); }
+.products .no-script-note { flex: 1 0 100%; padding: 0 var(--gutter); }
+
+/* The chosen filter is filled and has a check mark. The mark's place is always kept, so nothing moves. */
+.filters { display: flex; flex-wrap: wrap; gap: 6px; max-width: calc(100% - 2 * var(--gutter)); margin-inline: var(--gutter); padding: 6px; border-radius: 30px; background: var(--quiet); }
+.filters button { position: relative; min-height: 48px; padding: 0 26px 0 30px; border-radius: 24px; font-weight: 600; font-size: .9375rem; line-height: 1.2; white-space: nowrap; transition: background-color var(--fast), color var(--fast); }
+.filters .icon-check { position: absolute; left: 11px; top: calc(50% - 8px); width: 16px; height: 16px; stroke-width: 3; opacity: 0; }
+.filters [aria-pressed="true"] { background: var(--ink); color: var(--off-white); }
+.filters [aria-pressed="true"] .icon-check { opacity: 1; }
+.filters button:not([aria-pressed="true"]):active { background: var(--edge); }
+@media (hover: hover) { .filters button:not([aria-pressed="true"]):hover { background: var(--edge); } }
+
+.product-list { flex: 1 0 100%; min-width: 0; max-width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(40px, 4vw, 64px) clamp(14px, 1.5vw, 24px); margin-top: clamp(8px, 2.05vw, 36px); padding: 0 var(--gutter); }
+.product-card, .card-skeleton { display: flex; min-width: 0; }
+.product-card__frame { position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; }
+
+.product-card__media { position: relative; overflow: hidden; aspect-ratio: 4 / 5; border-radius: var(--round); background: var(--quiet); }
+.product-card__packshot { position: absolute; inset: 0; margin: auto; width: auto; height: auto; max-width: min(var(--pack-w) * 108%, 84%); max-height: 76%; filter: drop-shadow(0 14px 14px rgb(23 10 38 / .26)); transition: opacity .2s; }
+.product-card__second { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; visibility: hidden; transition: opacity .2s, visibility 0s .2s; }
+.is-pointed-at .product-card__second { opacity: 1; visibility: visible; transition-delay: 0s; }
+
+.product-card__badge { position: absolute; left: 14px; top: 14px; z-index: 1; max-width: calc(100% - 28px); padding: 5px 12px; border-radius: 14px; background: var(--off-white); font-size: var(--text-s); font-weight: 600; pointer-events: none; }
+.product-card__category { margin-top: 18px; color: var(--slate); font-size: var(--text-s); }
+.product-card__name { margin-top: 4px; font-size: clamp(1.25rem, 1.55vw, 1.5rem); letter-spacing: -.025em; }
+.product-card__flavor { margin-top: 6px; font-weight: 600; }
+.product-card__description { margin-top: 10px; color: var(--slate); text-wrap: pretty; }
+.product-card__facts { margin: 12px 0 20px; color: var(--slate); font-size: var(--text-s); line-height: 1.6; font-variant-numeric: tabular-nums; }
+.product-card__key-amount { color: var(--ink); font-weight: 600; }
+.product-card__buy { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; }
+.product-card__sold-out { display: flex; align-items: center; min-height: 52px; font-weight: 600; }
+.price { font-weight: 600; font-size: 1.5rem; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+
+/* Loading: stone shapes of the same size */
+.card-skeleton .product-card__frame > * { animation: breathe 1.2s ease-in-out 3 alternate; }
+.card-skeleton i { display: block; border-radius: 8px; background: var(--quiet); }
+.card-skeleton i:nth-of-type(1) { width: 30%; height: 21px; margin-top: 18px; }
+.card-skeleton i:nth-of-type(2) { width: 85%; height: 27px; margin-top: 4px; }
+.card-skeleton i:nth-of-type(3) { width: 55%; height: 24px; margin-top: 6px; }
+.card-skeleton i:nth-of-type(4) { height: 48px; margin-top: 10px; }
+.card-skeleton i:nth-of-type(5) { width: 70%; height: 67px; margin-top: 12px; }
+.card-skeleton i:nth-of-type(6) { height: 52px; margin-top: 20px; }
+
+/* Empty filter and load error */
+.notice { grid-column: 1 / -1; flex: 1 0 100%; min-width: 0; display: grid; place-items: center; min-height: 24rem; padding: 48px 24px; border-radius: var(--round); background: var(--quiet); text-align: center; }
+.notice > div { min-width: 0; max-width: 34rem; overflow-wrap: anywhere; }
+.notice h3 { font-size: min(2rem, 16vw); }   /* with large text on the smallest phones, "products" shrinks a little instead of leaving the box */
+.notice p { margin: 14px 0 28px; text-wrap: balance; }
+
+@media (max-width: 1179px) { .product-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* Phones and small tablets: one row to swipe, with the next card always in sight. The filters are a row to swipe too. */
+@media (max-width: 899px) {
+  .products { padding-block: var(--section-space); }
+  .filters { flex: 1 0 100%; flex-wrap: nowrap; max-width: 100%; margin: -8px 0; padding: 8px var(--gutter); overflow-x: auto; scroll-padding-inline: var(--gutter); scrollbar-width: none; border-radius: 0; background: none; }
+  .filters button { flex: none; background: var(--quiet); }
+  .product-list { display: flex; gap: 14px; margin-top: 0; padding-block: 8px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: none; }
+  .product-card, .card-skeleton { flex: 0 0 min(76vw, 320px); scroll-snap-align: start; }
+  .product-list:focus-visible { outline-offset: -3px; box-shadow: none; }
+}
+@media (max-width: 899px) and (pointer: fine) { .product-list { padding-bottom: 20px; scrollbar-width: thin; scrollbar-color: var(--edge-strong) transparent; } }   /* a mouse needs something to pull */

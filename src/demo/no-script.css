@@ -1,0 +1,3 @@
+/* The demo without JavaScript: the Header stands under the note there too */
+.site-header { position: absolute; inset: auto 0; height: auto; margin: var(--bar-gap) var(--gutter) 0; }
+@media (max-width: 52rem) { .site-header { position: relative; inset: auto; margin: 0; } }

@@ -1,0 +1,61 @@
+/* S4 Categories. The numbers for each band and pack come from parts/categories.js:
+   --shown is the share of a pack's length that shows, --ratio its width for each 1 px of visible height, --pair the widest pair.
+   --visible, the height that shows, is therefore the same for every pack in every band. */
+.bands { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.band {
+  --height: max(20rem, min(var(--screen), var(--screen-max)));
+  --fit: 1;       /* client/fit.js makes a name smaller when its longest word would not fit */
+  --lift: 8.5%;   /* how far the packs rise when the band is pointed at or focused */
+  position: relative; overflow: hidden;
+  display: flex; flex-direction: column; justify-content: space-between;
+  min-height: var(--height); padding: clamp(28px, 6svh, 72px) var(--gutter) 0;
+  background: var(--ground);
+}
+
+.band__name { min-width: min-content; margin-left: -.04em; font-weight: 800; font-size: calc(var(--fit) * min(22.5vw, 9rem)); line-height: 1.07; letter-spacing: -.025em; transition: transform var(--fast) var(--ease); }
+.band__name span { display: inline-block; }   /* moves to the next line whole; the arrow drops below the word only when both do not fit on one line */
+.band__arrow { display: inline-block; width: .68em; height: .68em; margin-left: .26em; vertical-align: -.04em; stroke-width: 2.6; transition: transform .2s var(--ease); }
+
+.band__art { container-type: inline-size; margin-top: 24px; }
+.band__row {
+  --between: clamp(12px, 2.1vw, 40px);
+  --visible: min(.58 * var(--height), (100cqw - var(--between)) / var(--pair));
+  display: flex; justify-content: space-between; height: var(--visible);
+}
+.band__pack { position: relative; flex: none; width: calc(var(--ratio) * var(--visible)); height: var(--visible); filter: drop-shadow(0 3px 7px rgb(11 11 11 / .26)); transition: translate var(--slow) var(--ease); }
+.band__pack img { position: absolute; left: 0; top: 0; width: 100%; max-width: none; height: auto; }
+.band__pack--upright img { left: 100%; width: calc(var(--visible) / var(--shown)); transform: rotate(90deg); transform-origin: 0 0; }   /* a wrapped bar stands up, logo end first */
+
+/* Upright screens: the arrow has its own line, so the name can be larger */
+@media not all and (min-width: 768px) and (min-aspect-ratio: 1/1) {
+  .band__arrow { display: block; width: .72em; height: .72em; margin: .1em 0 0 -.06em; }
+}
+/* Landscape tablets and wider: name in the left half, packs in the right half */
+@media (min-width: 768px) and (min-aspect-ratio: 1/1) {
+  .band { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding-top: 0; }
+  .band__name { align-self: center; padding-block: 24px; font-size: calc(var(--fit) * clamp(3rem, 7vw, 8.5rem)); line-height: 1.08; }
+  .band__art { align-self: end; margin-top: 0; }
+}
+/* Upright phones: more of each pack shows, so every name can be read, and the arrow stands beside the last word */
+@media (max-width: 767.98px) and (orientation: portrait) {
+  .band { --lift: 5.7%; padding-top: 24px; }
+  .band__name { margin-block: auto; font-size: calc(var(--fit) * min((100vw - 2 * var(--gutter)) / 4.5, 9rem, 15svh)); }
+  .band__arrow { display: inline-block; width: .68em; height: .68em; margin: 0 0 0 .2em; }
+  .band__row { --visible: min(.54 * var(--height), (100cqw - var(--between)) / var(--pair-phone)); }
+  .band__pack { width: calc(var(--ratio-phone) * var(--visible)); }
+  .band__pack--upright img { width: calc(var(--visible) / var(--shown-phone)); }
+}
+@media (max-width: 767px) { .bands { gap: 12px; } }
+
+.band:focus-visible .band__arrow { transform: translateX(8px); }
+.band:focus-visible .band__pack { translate: 0 calc(-1 * var(--lift)); }
+@media (hover: hover) {
+  .band:hover .band__arrow { transform: translateX(8px); }
+  .band:hover .band__pack { translate: 0 calc(-1 * var(--lift)); }
+}
+.band:is(:hover, :focus-visible) .band__pack + .band__pack { transition-delay: 30ms; }
+.band:active .band__name { transform: translateX(4px); }
+
+/* The focus ring is drawn inside the band, then again above the packs with a light edge, so it shows on the black cans */
+.band:focus-visible { outline-offset: -9px; box-shadow: none; }
+.band:focus-visible::after { content: ""; position: absolute; inset: 6px; z-index: 1; border: 3px solid var(--ink); outline: 3px solid var(--off-white); pointer-events: none; }

@@ -1,0 +1,33 @@
+{
+  "name": "fitfuel-homepage",
+  "version": "1.0.0",
+  "private": true,
+  "description": "FitFuel homepage. Runs on this computer only.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.mjs --open",
+    "images": "node scripts/images.mjs",
+    "images:scene": "node scripts/scene-images.mjs",
+    "build": "node scripts/build.mjs",
+    "build:demo": "node scripts/build-demo.mjs",
+    "lint": "eslint . && html-validate \"dist/**/*.html\" \"github-demo/*.html\"",
+    "test": "node --test \"tests/unit/*.test.mjs\"",
+    "test:browser": "node --test --test-concurrency=1 \"tests/browser/*.test.mjs\"",
+    "compare": "node scripts/compare.mjs",
+    "compare:b": "node scripts/compare-b.mjs",
+    "compare:c": "node scripts/compare-c.mjs",
+    "check": "npm run build && npm run build:demo && npm run lint && npm test && npm run test:browser"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "axe-core": "4.14.1",
+    "eslint": "10.17.0",
+    "html-validate": "11.30.0",
+    "playwright-core": "1.66.1",
+    "sharp": "0.35.6"
+  }
+}

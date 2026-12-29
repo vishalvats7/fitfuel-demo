@@ -1,0 +1,16 @@
+/* S10 Footer */
+.site-footer { padding: clamp(40px, 4vw, 64px) var(--gutter) clamp(48px, 5vw, 80px); background: var(--ink); color: var(--off-white); }
+.site-footer__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 32px; }
+.site-footer .logo img { width: 180px; }
+.site-footer ul { display: flex; flex-wrap: wrap; gap: 4px 8px; margin-inline: -14px; }
+.site-footer :focus-visible { outline-color: var(--off-white); box-shadow: none; }
+@media (hover: hover) { .site-footer .util:hover { background: var(--ink-hover); } }
+.site-footer .util:active { background: var(--ink-hover); }
+.site-footer__tagline { margin: clamp(56px, 7vw, 112px) 0 0 -.04em; font-weight: 800; font-size: min(6.9vw, 8.5rem); line-height: 1; letter-spacing: -.025em; }
+
+@media (max-width: 767px) {
+  .site-footer .logo img { width: 152px; }
+  .site-footer ul { margin-inline: -8px; }
+  .site-footer__tagline { font-size: 12.2vw; }
+  .site-footer__tagline span { display: block; }
+}

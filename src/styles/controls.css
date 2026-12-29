@@ -1,0 +1,33 @@
+/* The button system. Three kinds, each defined once: utility, primary and tab (tabs are in products.css).
+   Hover styles sit inside (hover: hover), so a tap on a phone never leaves a control looking hovered. */
+
+/* Utility: Header and Footer links, Menu, Cart, Close, Remove. No fill until pointed at. */
+.util {
+  display: flex; align-items: center; gap: 8px;
+  --side: 14px;
+  min-height: 44px; padding: 0 var(--side); border-radius: 22px;
+  font-weight: 600; font-size: var(--text-m); line-height: 1.2; white-space: nowrap;
+  transition: background-color var(--fast), transform var(--fast) var(--ease);
+}
+@media (hover: hover) { .util:hover { background: var(--quiet); } }
+.util:active { transform: scale(.97); background: var(--quiet); transition-duration: .08s; }
+
+/* Primary: Shop Best Sellers, Add to Cart, Join the newsletter and so on. Words only. */
+.btn {
+  position: relative; flex: none; max-width: 100%; display: inline-flex; align-items: center; justify-content: center;
+  min-height: 52px; padding: 12px 28px; border-radius: 26px;
+  background: var(--ink); color: var(--off-white);
+  font-weight: 700; font-size: 1rem; line-height: 1.25; text-align: center;
+  transition: transform var(--fast) var(--ease), background-color var(--fast);
+}
+@media (hover: hover) { .btn:hover { background: var(--ink-hover); } }
+.btn:active { transform: scale(.97); background: var(--ink-hover); transition-duration: .08s; }
+
+/* Add to Cart shows a check mark for a moment */
+.btn span { transition: opacity .15s; }
+.btn .icon-check { position: absolute; width: 24px; height: 24px; stroke-width: 3; opacity: 0; scale: .5; transition: opacity .15s, scale .2s var(--ease); }
+.btn.is-done span { opacity: 0; }
+.btn.is-done .icon-check { opacity: 1; scale: 1; }
+
+@media (max-width: 767px) { .util { --side: 8px; gap: 6px; font-size: .9375rem; } }
+@media (max-width: 350px) { .util { --side: 6px; font-size: .875rem; } }

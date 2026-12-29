@@ -1,0 +1,91 @@
+/* The scroll scene. Without .is-live it is two still screens, one under the other. client/scene.js adds .is-live. */
+.scene { position: relative; background: var(--violet); color: #FFF; --screen-min: 100svh; }
+.scene__pin { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); overflow: hidden; }
+.scene__view { grid-area: 1 / 1 / 2 / 2; position: absolute; inset: 0; width: 100%; height: 100%; }
+.scene__view--end { grid-area: 2 / 1 / 3 / 2; }
+.scene__part { position: relative; min-width: 0; min-height: var(--screen-min); padding: calc(var(--under-bar) + 2svh) var(--gutter) 32px; }
+
+/* The opening: the moonrise behind it is first drawn here, so that it is there before the script and without one */
+.opening {
+  --x: 71%; --y: 74.5%; --moon-r: min(40svh, 29vw); --wave: calc(var(--moon-r) * .312);
+  grid-area: 1 / 1; display: flex; flex-direction: column;
+  padding-top: max(var(--under-bar) + 24px, 15svh); padding-bottom: clamp(20px, 3.4svh, 36px);
+  background:
+    linear-gradient(transparent var(--y), #B95BE0 0 calc(var(--y) + var(--wave)), #8E33BE 0 calc(var(--y) + 2 * var(--wave)), #74259F 0 calc(var(--y) + 3 * var(--wave)), var(--violet) 0),
+    radial-gradient(circle at var(--x) var(--y), var(--moon) calc(var(--moon-r) - 1px), transparent var(--moon-r)),
+    var(--violet);
+}
+.is-drawn .opening { background: none; }
+.opening h1 { font-size: calc(var(--fit, 1) * clamp(3rem, min(8.4vw, 15.5svh), 8.5rem)); line-height: .95; letter-spacing: -.045em; }
+.opening h1 span { display: block; width: max-content; white-space: nowrap; }
+.opening__foot { display: flex; flex-direction: column; align-items: flex-start; flex: 1; }
+.opening__sentence { max-width: 24em; margin-top: clamp(18px, 3svh, 30px); font-size: clamp(1.0625rem, 1.45vw, 1.375rem); line-height: 1.45; }
+.opening .btn { margin-top: clamp(20px, 3.6svh, 36px); }
+.opening__tagline { margin-top: auto; padding-top: 24px; font-weight: 600; text-wrap: balance; }
+
+/* The Blue Hour moment. In the still version it is not shown: Blue Hour is in Products. */
+.moment { display: none; }
+.moment__words { max-width: 34rem; }
+.moment__category { color: #E8D9F7; }
+.moment h2 { margin-top: 10px; }
+.moment__flavor { margin-top: 18px; color: var(--moon); font-weight: 600; font-size: 1.25rem; }
+.moment__description { margin-top: 14px; font-size: 1.125rem; text-wrap: pretty; }
+.moment__facts { margin-top: 16px; color: #E8D9F7; font-size: .9375rem; line-height: 1.5; font-variant-numeric: tabular-nums; }
+.moment__buy { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 30px; }
+.moment .price { font-weight: 600; font-size: 2rem; }
+.moment__sold-out { display: flex; align-items: center; min-height: 52px; font-weight: 600; }
+
+/* The line-up */
+.lineup { grid-area: 2 / 1; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 220px; padding-bottom: calc(clamp(24px, 4.4svh, 44px) + var(--round-large)); text-align: center; background: linear-gradient(var(--night), var(--dusk)); }
+.is-drawn .lineup { background: none; }
+.lineup h2 { font-size: clamp(2.5rem, min(5vw, 8svh), 4.75rem); }
+.lineup__links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.pill {
+  display: inline-flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 52px; padding: 8px 26px; border-radius: 26px;
+  background: #FFF; color: var(--ink); font-weight: 600; font-size: 1.0625rem; line-height: 1.25; text-align: left;
+  transition: background-color var(--fast), transform var(--fast) var(--ease);
+}
+.pill .icon { transition: transform .2s var(--ease); }
+@media (hover: hover) { .pill:hover { background: var(--moon); } .pill:hover .icon { transform: translateX(4px); } }
+.pill:active { background: var(--moon); transform: scale(.97); transition-duration: .08s; }
+
+/* One screen that stays in place for 3.3 more screens of ordinary scrolling. The parts share it, and the script fades them.
+   A part taller than the screen makes the row grow; the script sees that and goes back to the still version. */
+.scene.is-live { height: 430svh; }
+.is-live .scene__pin { position: sticky; top: 0; height: 100svh; grid-template-rows: minmax(100svh, auto); }
+.is-live .scene__part { grid-area: 1 / 1; }
+.is-live .scene__part { min-height: 0; background: none; will-change: opacity, transform; }
+.is-live .scene__view--end { display: none; }
+.is-live .lineup { padding-bottom: clamp(24px, 4.4svh, 44px); }
+.is-live .moment { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; padding-top: var(--under-bar); }
+.is-live .moment__words { grid-column: 2; }
+.scene__part.is-away { pointer-events: none; }
+
+@media (max-width: 759px) and (orientation: portrait) {
+  .opening { --x: 50%; --y: 57.5%; --moon-r: min(43vw, 25svh); padding-top: calc(var(--under-bar) + 1.6svh); padding-bottom: max(18px, 2.4svh); }
+  .opening h1 { font-size: calc(var(--fit, 1) * min(17.4vw, 10.5svh)); }
+  .opening__foot { justify-content: flex-end; padding-top: 190px; }   /* room for the moon */
+  .opening__sentence { margin: 0; }
+  .opening .btn { align-self: stretch; margin-top: 14px; }
+  .opening__tagline { align-self: center; margin-top: 0; padding-top: 12px; font-size: .9375rem; text-align: center; }
+
+  .is-live .moment { grid-template-columns: minmax(0, 1fr); align-items: end; padding-top: calc(var(--under-bar) + 230px); padding-bottom: max(18px, 2.6svh); }   /* room for the can */
+  .is-live .moment__words { grid-column: 1; max-width: none; padding: 0; }
+  .moment__category, .moment__facts { font-size: .9375rem; }
+  .moment h2 { margin-top: 2px; font-size: 2.25rem; }
+  .moment__flavor { margin-top: 6px; font-size: 1.0625rem; }
+  .moment__description { margin-top: 6px; font-size: 1rem; line-height: 1.45; }
+  .moment__facts { margin-top: 6px; }
+  .moment__facts li:not(:last-child) { display: none; }   /* the caffeine always shows */
+  .moment__buy { margin-top: 14px; }
+  .moment__buy .btn { flex: 1; }
+  .moment .price { font-size: 1.75rem; }
+  @media (max-width: 19.99em) { .moment__category { color: #F1E8FB; } }   /* only with larger text, which moves these words up to the lighter water */
+
+  .lineup { padding-top: calc(var(--under-bar) + 1.4svh); }
+  .lineup h2 { font-size: min(13vw, 7svh); }
+  .lineup__links { flex-direction: column; align-self: stretch; gap: 8px; }
+  .pill { width: 100%; min-height: 48px; }
+}
+@media (max-height: 667px) and (max-width: 759px) and (orientation: portrait) { .opening { --y: 51%; --moon-r: min(43vw, 19svh); } .opening__foot { padding-top: 150px; } }
+@media (max-height: 539px) { .scene { --screen-min: max(100svh, 460px); } }

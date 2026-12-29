@@ -1,0 +1,17 @@
+/* The message under the cart after Add to Cart */
+.toast {
+  position: fixed; right: var(--gutter); top: calc(var(--header-h) + 16px); z-index: 25;
+  display: flex; align-items: center; gap: 14px;
+  max-width: min(420px, calc(100vw - 32px)); padding: 14px 22px 14px 14px; border-radius: 30px;
+  background: var(--ink); color: var(--off-white); box-shadow: 0 12px 28px -8px rgb(11 11 11 / .45);
+  font-weight: 600; font-size: 1rem; line-height: 1.4;
+  visibility: hidden; opacity: 0; transform: translateY(-14px); pointer-events: none;
+  transition: opacity .16s, transform .2s var(--ease), visibility 0s .2s;
+}
+.toast.is-on { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
+.toast p { text-wrap: balance; }
+.toast .icon { width: 32px; height: 32px; padding: 6px; border-radius: 50%; background: var(--tint, var(--off-white)); color: var(--ink); stroke-width: 3; }
+.toast .icon-limit, .toast.is-limit .icon-check { display: none; }
+.toast.is-limit .icon-limit { display: block; }
+
+@media (max-width: 767px) { .toast { left: 16px; right: 16px; top: calc(var(--header-h) + 10px); max-width: none; } }

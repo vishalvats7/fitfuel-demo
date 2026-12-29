@@ -1,0 +1,82 @@
+/* S6 Benefits to S10 Footer */
+
+/* Benefits: three tall cards of stone, picture on top */
+.benefits { padding: 0 var(--gutter) var(--section-space); }
+.benefits__rows { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 1.5vw, 24px); margin-top: clamp(36px, 4vw, 64px); }
+.benefits__rows li { min-width: 0; padding: clamp(24px, 2.4vw, 40px); border-radius: var(--round); background: var(--quiet); }
+.benefits__rows img { width: 100%; max-width: 360px; height: auto; margin: 0 auto clamp(24px, 3vw, 48px); }
+.benefits__rows h3 { font-size: clamp(1.625rem, 2.3vw, 2.25rem); line-height: 1.05; letter-spacing: -.035em; }
+.benefits__rows p { margin-top: 12px; color: var(--slate); font-size: 1.0625rem; line-height: 1.5; }
+
+/* About: the open bag at dusk */
+.about { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px 24px; align-items: center; margin: 0 clamp(12px, 1.6vw, 24px); padding: clamp(40px, 5.5vw, 96px) clamp(20px, 3vw, 56px); border-radius: var(--round-large); background: var(--lilac); }
+.about__text { grid-column: 1 / 6; min-width: 0; }
+.about__text p { margin-top: 22px; font-size: clamp(1.0625rem, 1.3vw, 1.25rem); line-height: 1.5; text-wrap: pretty; }
+.about__text p + p { margin-top: 14px; }
+.about__picture { grid-column: 6 / -1; }
+.about__picture img { width: 100%; height: auto; }
+
+/* Reviews */
+.reviews { padding: var(--section-space) var(--gutter); }
+.reviews__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 4vw, 72px); margin-top: clamp(36px, 4vw, 64px); }
+.review { display: flex; flex-direction: column; height: 100%; }
+.review__rating { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+.review__stars { display: flex; gap: 2px; }
+.star { width: 20px; height: 20px; fill: currentColor; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
+.star--empty { fill: none; }
+.review blockquote { margin: 18px 0 32px; font-size: clamp(1.25rem, 1.75vw, 1.625rem); line-height: 1.35; letter-spacing: -.02em; text-wrap: pretty; }
+.review figcaption { display: flex; align-items: center; gap: 16px; margin-top: auto; color: var(--slate); font-size: .9375rem; }
+.review figcaption b { display: block; color: var(--ink); font-size: 1rem; font-weight: 600; }
+.review .thumb { width: 64px; height: 80px; }
+.review-skeleton i { display: block; margin-bottom: 16px; border-radius: 8px; background: var(--quiet); animation: breathe 1.2s ease-in-out 3 alternate; }
+.review-skeleton i:nth-child(1) { width: 60%; height: 24px; }
+.review-skeleton i:nth-child(2) { height: 140px; }
+.review-skeleton i:nth-child(3) { width: 70%; height: 80px; margin-bottom: 0; }
+
+/* The moon goes down: the newsletter and the Footer are one night scene */
+.newsletter { position: relative; z-index: 0; overflow: hidden; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; align-content: start; min-height: min(84svh, 740px); padding: var(--section-space) var(--gutter) clamp(96px, 14vw, 200px); border-radius: var(--round-large) var(--round-large) 0 0; background: linear-gradient(var(--night), var(--dusk)); color: #FFF; }
+.newsletter::after { content: ""; position: absolute; z-index: -1; right: clamp(-120px, -2vw, 0px); bottom: 0; width: clamp(300px, 44vw, 680px); aspect-ratio: 2 / 1; border-radius: 999px 999px 0 0; background: var(--moon); translate: 0 34%; }
+.newsletter h2 { grid-column: 1 / 8; max-width: 8em; }
+.newsletter__side { grid-column: 1 / 7; min-width: 0; }
+.newsletter__side > p { font-size: 1.125rem; }
+.newsletter__form { margin-top: 24px; }
+.newsletter__form label { display: block; margin-bottom: 8px; font-weight: 600; }
+.newsletter__row { display: flex; flex-wrap: wrap; gap: 12px; }
+.newsletter__row .btn { flex: 0 1 auto; }
+.newsletter__form input { flex: 1 1 min(15rem, 100%); min-width: 0; min-height: 52px; padding: 10px 22px; border: 2px solid #FFF; border-radius: 26px; background: #FFF; color: var(--ink); font: 500 1rem/1.4 var(--font); }
+.newsletter__form input[aria-invalid="true"] { border-color: #FF8F80; }
+/* Room is kept for the message, so nothing moves when it appears */
+.newsletter__message { order: 1; flex: 1 0 100%; display: flex; align-items: flex-start; gap: 10px; min-height: 3em; font-weight: 600; line-height: 1.5; text-wrap: pretty; }
+.newsletter__message .icon { display: none; width: 24px; height: 24px; padding: 4px; border-radius: 50%; background: #FFF; color: var(--ink); stroke-width: 3.4; }
+.newsletter__message.is-error { color: #FFC9C2; }
+.newsletter__message.is-error .icon-alert, .newsletter__message.is-done .icon-check { display: block; }
+
+.site-footer { container-type: inline-size; padding: clamp(120px, 13vw, 210px) var(--gutter) 28px; background: linear-gradient(#8E33BE 0 clamp(20px, 2.4vw, 40px), #74259F 0 clamp(44px, 5.2vw, 84px), var(--violet) 0 clamp(72px, 8.4vw, 136px), var(--ink) 0); color: #FFF; }
+.site-footer__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 32px; }
+.site-footer .logo img { width: 168px; }
+.site-footer ul { display: flex; flex-wrap: wrap; gap: 4px 8px; margin-inline: -14px; }
+.site-footer .util:active { background: var(--ink-hover); }
+@media (hover: hover) { .site-footer .util:hover { background: var(--ink-hover); } }
+/* The closing line spans the page: its letters are 13.25 times as wide as their size, less 18 px for the spacing. --fit: see client/main.js */
+.site-footer__tagline { width: max-content; margin-top: clamp(40px, 5vw, 80px); padding-bottom: .02em; font-weight: 600; font-size: calc(var(--fit, 1) * (100cqi + 18px) / 13.25); line-height: 1.1; letter-spacing: -.045rem; white-space: nowrap; }
+
+@media (max-width: 899px) {
+  .benefits__rows, .reviews__list { grid-template-columns: minmax(0, 1fr); }
+  .reviews__list { gap: 48px; }
+  .about { display: block; }
+  .about__picture { margin-top: 32px; }
+  .newsletter { min-height: 0; padding-bottom: 62vw; }
+  .newsletter h2, .newsletter__side { grid-column: 1 / -1; }
+  .newsletter::after { width: 92vw; right: -8vw; }
+  .newsletter__message { order: 0; min-height: 0; }
+  .newsletter__message:not(.is-error, .is-done) { margin-top: -12px; }
+  .newsletter__row .btn { flex: 1 0 100%; }
+}
+@media (max-width: 767px) { .site-footer ul { margin-inline: -8px; } }
+@media (min-width: 900px) { .benefits__rows h3 { font-size: min(clamp(1.625rem, 2.3vw, 2.25rem), 5.5vw); } }   /* three narrow columns: with large text, "numbers" shrinks a little instead of splitting */
+
+/* Where links stop. The page keeps --under-bar free at the top (scroll-padding in theme.css), so About stops there and Benefits a
+   little lower. Products and Reviews have space of their own above the heading, so they take the whole window.
+   All of them give way when larger text makes the Header taller. */
+:is(.products, .reviews) { scroll-margin-top: calc(max(0px, var(--header-h) - 60px) - var(--under-bar)); }
+.benefits { scroll-margin-top: 24px; }

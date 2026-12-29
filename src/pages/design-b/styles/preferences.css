@@ -1,0 +1,10 @@
+/* The reader's own settings, for the parts that only design B has. Loaded last. */
+@media (prefers-reduced-motion: reduce) {
+  .pill:active, .pill:hover .icon { transform: none !important; }
+}
+@media (forced-colors: active) {
+  .site-header__bar, .product-card__media, .benefits__rows li, .about, .pill, .filters button { border: 1px solid; }
+  .site-header .logo img { outline: 0; }
+  .filters [aria-pressed="true"] { border-width: 3px; }
+  .scene__view { visibility: hidden; }   /* the words are drawn in the reader's own colors, on the reader's own ground */
+}

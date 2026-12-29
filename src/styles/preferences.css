@@ -1,0 +1,23 @@
+/* The reader's own settings. Loaded last. */
+
+/* Less motion: movement becomes an instant change or a 160 ms fade */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-delay: 0s !important; transition-duration: 0s !important; scroll-behavior: auto !important; }
+  .product-card__packshot, .product-card__second, .toast, .logo { transition: opacity .16s !important; }
+  .toast, :is(.btn, .util, .stepper button):active, .filters button:active span, .hero__pack:hover, .band:active .band__name, .band:is(:hover, :focus-visible) .band__arrow { transform: none !important; }
+  .band:is(:hover, :focus-visible) .band__pack { translate: none; }
+}
+
+/* High contrast themes: edges replace the color areas */
+@media (forced-colors: active) {
+  .review, .site-footer, .newsletter, .benefits, .cart-drawer__top, .stepper, .cart-line__limit, .product-card__frame, .band, .notice { border: 1px solid; }
+  .cart-drawer { border-left: 2px solid; }
+  .btn, .util, .product-card__badge { border: 1px solid ButtonText; }
+  .stepper [aria-disabled="true"] { color: GrayText; }
+  .filters [aria-pressed="true"]::after { background: Highlight; forced-color-adjust: none; }
+  .thumb, .about__picture, .menu-art, .product-card__media { forced-color-adjust: none; }
+  .logo img { outline: 6px solid var(--off-white); background: var(--off-white); forced-color-adjust: none; }
+  .site-footer .logo img { outline-color: var(--ink); background: var(--ink); }
+  .hero__title { color: CanvasText; forced-color-adjust: none; }
+  .hero__line-2 { -webkit-text-stroke-color: Canvas; }
+}

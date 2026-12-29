@@ -1,0 +1,12 @@
+/* Loaded only when JavaScript is off (FR-26). Controls that need it are hidden, and the links stand in the open. */
+.menu-button, .menu-art, .cart-button, .filters, .add-button, .bands, .newsletter__form { display: none !important; }
+
+/* No script can fit the heading here, so with wider letter spacing it wraps */
+.hero .hero__line-1, .hero .hero__line-2 { width: auto; min-width: 0; margin-right: calc(var(--gutter) / -2); white-space: normal; overflow-wrap: anywhere; }
+
+@media (max-width: 767px) {
+  html { scroll-padding-top: 112px; }   /* the Header is two lines tall here */
+  .site-nav { position: static; flex-flow: row wrap; justify-content: center; gap: 0 8px; height: auto; margin-inline: auto; padding: 0; overflow: visible; background: none; color: inherit; visibility: visible; clip-path: none; }
+  .site-nav .util { min-height: 44px; white-space: nowrap; padding: 0 8px; font-size: .9375rem; font-weight: 600; line-height: 1.2; letter-spacing: normal; }
+}
+@media (max-width: 350px) { .site-nav { flex-grow: 1; margin-inline: calc(-1 * var(--gutter)); } }   /* the four links need the whole width to stay on one line at normal text size */

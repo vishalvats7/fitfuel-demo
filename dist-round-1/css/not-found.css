@@ -1,0 +1,241 @@
+/* Shared values. What each one is for: 03-design/DESIGN.md */
+@font-face { font-family: Sora; font-weight: 500; font-display: swap; src: url("/assets/fonts/sora-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: Sora; font-weight: 600; font-display: swap; src: url("/assets/fonts/sora-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: Sora; font-weight: 700; font-display: swap; src: url("/assets/fonts/sora-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: Sora; font-weight: 800; font-display: swap; src: url("/assets/fonts/sora-latin-800-normal.woff2") format("woff2"); }
+
+:root {
+  --blue: #0055FF;
+  --blue-on-dark: #3377FF;
+  --ink: #0B0B0B;
+  --ink-hover: #383838;
+  --slate: #4A4A4A;
+  --off-white: #F8F8F8;
+  --white: #FFF;
+  --quiet: #E6E6E6;
+  --quiet-light: #EDEDED;
+  --placeholder: #E1E1E1;
+  --edge: #D9D9D9;
+  --edge-strong: #8C8C8C;
+  --alert: #A3001A;
+  --sky: #C1DFF3;
+  --mint: #9CDAC6;
+  --butter: #F6E3B4;
+
+  --font: Sora, system-ui, sans-serif;
+  --text-s: .875rem;
+  --text-m: 1rem;
+  --text-reading: clamp(1.0625rem, 1.4vw, 1.25rem);
+
+  --header-h: 72px;
+  --gutter: clamp(20px, 3.6vw, 72px);
+  --section-space: clamp(64px, 7vw, 120px);
+  --screen: calc(100svh - var(--header-h));   /* what is visible below the sticky Header */
+  --screen-max: 1100px;                       /* bands and cards stop growing here on very tall screens */
+
+  --ease: cubic-bezier(.16, 1, .3, 1);
+  --fast: .16s;
+  --slow: .3s;
+}
+
+@media (max-width: 767px) { :root { --header-h: 60px; } }
+@media (max-width: 350px) { :root { --gutter: 16px; } }
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: var(--header-h); }
+/* While the menu or the cart is open, the page behind it does not scroll or shift sideways */
+html.is-locked { overflow: hidden; }
+html.is-locked body { padding-right: var(--scrollbar, 0px); }
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: var(--off-white);
+  color: var(--ink);
+  font: 500 1rem/1.5 var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, p, ul, figure, blockquote { margin: 0; padding: 0; }
+h1, h2, h3 { font-weight: 800; text-wrap: balance; }
+h2 { font-size: min(clamp(2.5rem, 5.6vw, 5.5rem), 12.5vw); line-height: 1.05; letter-spacing: -.02em; }
+h3 { line-height: 1.15; letter-spacing: -.015em; overflow-wrap: break-word; }
+ul { list-style: none; }
+img, svg { display: block; }
+img.is-broken { opacity: 0; }   /* it failed: client/pictures.js */
+a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+button { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+
+[hidden] { display: none !important; }
+::selection { background: var(--ink); color: var(--off-white); }
+
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; box-shadow: 0 0 0 3px var(--off-white); }
+main:focus, h2:focus, h3:focus { outline: 0; }
+
+main { container: page / inline-size; }
+
+.icon { flex: none; width: 1.25em; height: 1.25em; }
+/* Parts that move as they come into view. Without this, the browser follows the movement and scrolls the page with it, so links stop short. */
+[data-enter] { overflow-anchor: none; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.section-heading { padding: var(--section-space) var(--gutter) clamp(32px, 3.4vw, 56px); }
+.no-script-note { padding: 0 var(--gutter) 8px; font-weight: 600; }
+
+/* A small pack picture on its product's tint: reviews and cart lines */
+.thumb { flex: none; display: grid; place-items: center; width: 72px; height: 88px; padding: 8px; background: var(--tint); }
+.thumb img { width: auto; min-width: 0; max-width: 100%; height: auto; min-height: 0; max-height: 100%; filter: drop-shadow(0 1px 2px rgb(11 11 11 / .3)); }
+
+/* Loading shapes: a soft pulse for 3.6 seconds, then still */
+@keyframes breathe { to { opacity: .55; } }
+
+.skip-link {
+  position: fixed; left: 12px; top: -12rem; z-index: 40;
+  padding: 14px 20px; border-radius: 24px;
+  background: var(--ink); color: var(--off-white); font-weight: 600;
+}
+.skip-link:focus { top: 12px; }
+
+/* The button system. Three kinds, each defined once: utility, primary and tab (tabs are in products.css).
+   Hover styles sit inside (hover: hover), so a tap on a phone never leaves a control looking hovered. */
+
+/* Utility: Header and Footer links, Menu, Cart, Close, Remove. No fill until pointed at. */
+.util {
+  display: flex; align-items: center; gap: 8px;
+  --side: 14px;
+  min-height: 44px; padding: 0 var(--side); border-radius: 22px;
+  font-weight: 600; font-size: var(--text-m); line-height: 1.2; white-space: nowrap;
+  transition: background-color var(--fast), transform var(--fast) var(--ease);
+}
+@media (hover: hover) { .util:hover { background: var(--quiet); } }
+.util:active { transform: scale(.97); background: var(--quiet); transition-duration: .08s; }
+
+/* Primary: Shop Best Sellers, Add to Cart, Join the newsletter and so on. Words only. */
+.btn {
+  position: relative; flex: none; max-width: 100%; display: inline-flex; align-items: center; justify-content: center;
+  min-height: 52px; padding: 12px 28px; border-radius: 26px;
+  background: var(--ink); color: var(--off-white);
+  font-weight: 700; font-size: 1rem; line-height: 1.25; text-align: center;
+  transition: transform var(--fast) var(--ease), background-color var(--fast);
+}
+@media (hover: hover) { .btn:hover { background: var(--ink-hover); } }
+.btn:active { transform: scale(.97); background: var(--ink-hover); transition-duration: .08s; }
+
+/* Add to Cart shows a check mark for a moment */
+.btn span { transition: opacity .15s; }
+.btn .icon-check { position: absolute; width: 24px; height: 24px; stroke-width: 3; opacity: 0; scale: .5; transition: opacity .15s, scale .2s var(--ease); }
+.btn.is-done span { opacity: 0; }
+.btn.is-done .icon-check { opacity: 1; scale: 1; }
+
+@media (max-width: 767px) { .util { --side: 8px; gap: 6px; font-size: .9375rem; } }
+@media (max-width: 350px) { .util { --side: 6px; font-size: .875rem; } }
+
+/* S2 Header */
+.site-header { position: sticky; top: 0; z-index: 20; background: var(--off-white); }
+.site-header::after {   /* the line that draws in on scroll */
+  content: ""; position: absolute; inset: auto 0 0; height: 2px; background: var(--ink);
+  transform: scaleX(0); transform-origin: 0 50%; transition: transform var(--slow) var(--ease);
+}
+.site-header.is-scrolled::after { transform: none; }
+.site-header__bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; min-height: var(--header-h); padding-inline: var(--gutter); }
+
+.logo { display: flex; align-items: center; min-height: 44px; border-radius: 4px; font-weight: 800; font-size: 1.25rem; transition: opacity var(--fast); }
+@media (hover: hover) { a.logo:hover { opacity: .72; } }
+.logo img { width: 152px; height: auto; }
+
+.site-nav { display: flex; gap: 8px; margin-inline: auto; }
+.menu-button, .menu-art { display: none; }
+
+.cart-button { position: relative; margin-right: -14px; }
+.cart-button .icon, .menu-button .icon { width: 22px; height: 22px; }
+.cart-button__count {
+  align-self: start; margin: 2px 4px 0 15px; display: grid;   /* on the corner of the bag */
+  place-items: center;
+  min-width: calc(5em / 3); height: calc(5em / 3); padding: 0 4px; border-radius: calc(5em / 6);   /* 20 px, and more with larger text */
+  background: var(--ink); color: var(--off-white); box-shadow: 0 0 0 2px var(--off-white);
+  font-size: .75rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums;
+}
+/* The bag and the number share a column, which widens with the number, so the word always starts after it */
+.cart-button:has(.cart-button__count:not([hidden])) { display: grid; grid-template-columns: minmax(44px, auto) auto; justify-items: start; gap: 0; }
+.cart-button :is(.icon, .cart-button__count) { grid-area: 1 / 1; }
+
+.menu-button path { transform-origin: 12px 12px; transition: transform .2s var(--ease); }
+[aria-expanded="true"] .menu-line-1 { transform: translateY(4px) rotate(45deg); }
+[aria-expanded="true"] .menu-line-2 { transform: translateY(-4px) rotate(-45deg); }
+
+/* Below 768 px the links move into a menu that covers the page */
+@media (max-width: 767px) {
+  .site-header__bar { justify-content: flex-end; }
+  .logo { margin-right: auto; }
+  .logo img { width: 112px; }
+  .menu-button { display: flex; }
+  .cart-button { margin-right: -8px; }
+
+  .site-nav {
+    position: absolute; left: 0; right: 0; top: 100%; z-index: 1;
+    flex-direction: column; justify-content: flex-start; gap: 0;
+    height: var(--screen); margin: 0; padding: 20px 0; overflow: hidden auto;
+    background: var(--ink); color: var(--off-white);
+    visibility: hidden; clip-path: inset(0 0 100% 0);
+    transition: clip-path var(--slow) var(--ease), visibility 0s var(--slow);
+  }
+  .is-menu-open .site-nav { visibility: visible; clip-path: inset(0); transition-delay: 0s; }
+  .is-menu-open::after { transform: none; }
+
+  .site-nav .util { position: relative; z-index: 1; flex: none; min-height: 72px; padding: 0 var(--gutter); border-radius: 0; font-size: min(2.5rem, (100vw - 2 * var(--gutter)) / 4.4); font-weight: 800; line-height: 1.1; letter-spacing: -.02em; white-space: normal; overflow-wrap: anywhere; }   /* 4.4: the longest word, Reviews, fits */
+  .site-nav .util:active { background: none; }
+  .site-nav .util:focus-visible { outline-color: var(--off-white); outline-offset: -6px; box-shadow: none; }
+  @media (hover: hover) { .site-nav .util:hover { background: none; color: var(--blue-on-dark); } }
+
+  .menu-art { position: absolute; right: -22%; bottom: -16%; display: block; width: 88vw; max-width: 460px; height: auto; overflow: visible; border-radius: 50%; }
+  .menu-art__ring { fill: var(--blue-on-dark); }
+  .menu-art__face, .menu-art__grip { fill: var(--ink); }
+}
+@media (max-width: 389px) { .logo img { width: 96px; } }
+@media (max-width: 374px) { .is-menu-open .menu-button .icon { display: none; } }
+@media (max-width: 350px) {
+  .logo img { width: 80px; }
+  .cart-button { margin-right: -6px; }
+  .menu-button .icon { display: none; }
+}
+
+.not-found { display: grid; justify-items: start; align-content: center; gap: 24px; min-height: min(var(--screen), var(--screen-max)); padding: 48px var(--gutter); }
+.not-found h1 { font-size: min(clamp(2.5rem, 5.6vw, 5.5rem), 12.5vw); line-height: 1.05; letter-spacing: -.02em; }
+.not-found p { font-size: var(--text-reading); line-height: 1.55; }
+
+/* The reader's own settings. Loaded last. */
+
+/* Less motion: movement becomes an instant change or a 160 ms fade */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-delay: 0s !important; transition-duration: 0s !important; scroll-behavior: auto !important; }
+  .product-card__packshot, .product-card__second, .toast, .logo { transition: opacity .16s !important; }
+  .toast, :is(.btn, .util, .stepper button):active, .filters button:active span, .hero__pack:hover, .band:active .band__name, .band:is(:hover, :focus-visible) .band__arrow { transform: none !important; }
+  .band:is(:hover, :focus-visible) .band__pack { translate: none; }
+}
+
+/* High contrast themes: edges replace the color areas */
+@media (forced-colors: active) {
+  .review, .site-footer, .newsletter, .benefits, .cart-drawer__top, .stepper, .cart-line__limit, .product-card__frame, .band, .notice { border: 1px solid; }
+  .cart-drawer { border-left: 2px solid; }
+  .btn, .util, .product-card__badge { border: 1px solid ButtonText; }
+  .stepper [aria-disabled="true"] { color: GrayText; }
+  .filters [aria-pressed="true"]::after { background: Highlight; forced-color-adjust: none; }
+  .thumb, .about__picture, .menu-art, .product-card__media { forced-color-adjust: none; }
+  .logo img { outline: 6px solid var(--off-white); background: var(--off-white); forced-color-adjust: none; }
+  .site-footer .logo img { outline-color: var(--ink); background: var(--ink); }
+  .hero__title { color: CanvasText; forced-color-adjust: none; }
+  .hero__line-2 { -webkit-text-stroke-color: Canvas; }
+}
+
+[data-product="slow-ember-chickpeas"]{--tint:#F9D2C2;--pack-w:0.56;--pack-h:0.817}
+[data-product="jar-raid-peanut-butter-bites"]{--tint:#ECD8B1;--pack-w:0.75;--pack-h:0.464}
+[data-product="front-row-protein-bar"]{--tint:#EAD7C3;--pack-w:0.81;--pack-h:0.276}
+[data-product="blue-hour-energy-drink"]{--tint:#E4D4F0;--pack-w:0.335;--pack-h:0.914}
+[data-product="tent-flap-trail-mix"]{--tint:#F7D0D8;--pack-w:0.66;--pack-h:0.688}
+[data-product="night-market-edamame"]{--tint:#D3DFBA;--pack-w:0.37;--pack-h:0.902}
+[data-product="bakery-window-protein-bar"]{--tint:#D6D8F3;--pack-w:0.76;--pack-h:0.366}
+[data-product="last-log-protein-bars"]{--tint:#EFD4D1;--pack-w:0.84;--pack-h:0.21}
+[data-product="sunday-drive-protein-bars"]{--tint:#C7E1C9;--pack-w:0.57;--pack-h:0.812}
+[data-product="second-sunset-energy-drink"]{--tint:#FBD1C6;--pack-w:0.385;--pack-h:0.929}
+[data-product="screen-door-energy-drink"]{--tint:#EBD7BA;--pack-w:0.75;--pack-h:0.543}
+[data-product="cold-front-energy-drink"]{--tint:#DADDB7;--pack-w:0.31;--pack-h:0.793}

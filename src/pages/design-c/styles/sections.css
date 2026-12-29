@@ -1,0 +1,73 @@
+/* Benefits, Customer Reviews, About, and Newsletter with the Footer */
+.benefits { padding: 0 var(--gutter) var(--section-space); background: var(--off-white); }
+.benefits ul { display: grid; grid-template-columns: 5.4fr 4.2fr 3fr; gap: clamp(14px, 1.6vw, 28px); margin-top: clamp(36px, 5vw, 76px); }
+.benefits img { width: 100%; height: clamp(300px, 36vw, 600px); object-fit: cover; border-radius: 28px; background: var(--quiet); }
+.benefits h3 { margin-top: 22px; font-size: clamp(1.375rem, 2vw, 2rem); font-weight: 750; font-stretch: 110%; letter-spacing: -.03em; line-height: 1.05; }
+.benefits p { max-width: 42ch; margin-top: 10px; color: var(--slate); font-size: 1.0625rem; text-wrap: pretty; }
+
+.reviews { padding: var(--section-space) var(--gutter); background: var(--quiet); }
+.reviews > h2 { max-width: 13ch; font-size: clamp(min(2.75rem, 11.5vw), 6.6vw, 7rem); }
+.reviews__list { margin-top: clamp(40px, 5vw, 80px); }
+.review { display: grid; grid-template-columns: clamp(110px, 25vw, 380px) 1fr; gap: clamp(20px, 4vw, 72px); align-items: center; padding: clamp(28px, 3.4vw, 52px) 0; border-top: 1px solid var(--edge); }
+.review > img { width: 100%; height: clamp(120px, 17vw, 260px); object-fit: contain; filter: drop-shadow(0 18px 16px rgb(7 11 24 / .2)); }
+.review > figure { min-width: 0; }
+.review__rating { display: flex; align-items: center; gap: 13px; font: 500 .875rem/1.8 var(--numbers); letter-spacing: -.03em; }
+.review__stars { display: flex; gap: 3px; }
+.star { width: 18px; height: 18px; fill: var(--blue); }
+.star--empty { fill: none; stroke: var(--slate); stroke-width: 1.7; }
+.review blockquote { max-width: 30ch; margin-top: 16px; font-size: clamp(1.375rem, 2.7vw, 2.75rem); font-weight: 600; font-stretch: 104%; letter-spacing: -.028em; line-height: 1.14; text-wrap: pretty; }
+.review figcaption { margin-top: 18px; color: var(--slate); }
+.review figcaption b { margin-right: 8px; color: var(--ink); }
+.review-skeleton i { display: block; height: 1.6rem; margin: 12px 0; border-radius: 8px; background: var(--off-white); animation: breathe 1.2s ease-in-out 3 alternate; }
+.review-skeleton > i { height: clamp(120px, 17vw, 260px); border-radius: 28px; }
+.review-skeleton div i:first-child { width: 9rem; } .review-skeleton div i:last-child { width: 60%; }
+
+/* The wall's color runs straight into the picture */
+.about { position: relative; overflow: hidden; background: #1458F0; color: #FFF; }
+.about__words { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 40%); gap: 40px; align-items: end; padding: clamp(80px, 9vw, 140px) var(--gutter) 0; }
+.about h2 { margin-left: -.03em; font-size: clamp(min(3rem, 13vw), 8.4vw, 9rem); }
+.about p { max-width: 56ch; font-size: clamp(1.0625rem, 1.25vw, 1.25rem); font-weight: 450; text-wrap: pretty; }
+.about p + p { margin-top: 1em; }
+.about picture img { width: 100%; height: auto; margin-top: clamp(-190px, -11vw, -20px); mask-image: linear-gradient(transparent, #000 26%); }
+
+.site-footer { position: relative; padding: clamp(72px, 9vw, 136px) var(--gutter) clamp(28px, 3vw, 48px); background: var(--ink); color: var(--off-white); }
+.site-footer__top { display: flex; justify-content: space-between; gap: 48px; }
+.newsletter { flex: 0 1 780px; min-width: 0; }
+.newsletter h2 { max-width: 11ch; font-size: clamp(min(2.5rem, 12vw), 5vw, 5.25rem); }
+.newsletter > p { margin-top: 20px; font-size: 1.0625rem; }
+.newsletter__form { margin-top: 30px; }
+.newsletter label { display: block; margin-bottom: 8px; font-weight: 600; }
+.newsletter__row { display: flex; gap: 10px; max-width: 620px; }
+.newsletter input { flex: 1; min-width: 0; height: max(56px, 2.6em); padding: 0 24px; border: 1.5px solid #7D86A3; border-radius: 999px; background: none; color: inherit; font: inherit; font-size: 1.0625rem; caret-color: var(--off-white); }
+.newsletter input[aria-invalid="true"] { border-color: #FF9D8F; }
+.newsletter input:focus-visible, .newsletter .btn:focus-visible { border-radius: 999px; }
+.newsletter .btn { min-height: 56px; }
+.newsletter__message { min-height: 1.6em; margin-top: 12px; }
+.newsletter__message.is-error { color: #FFB3A7; }
+.site-footer nav ul { display: flex; flex-direction: column; align-items: flex-end; }
+.site-footer nav a { display: inline-block; min-height: 44px; padding: 8px 0; font-size: 1.25rem; font-weight: 600; text-decoration: underline transparent; text-underline-offset: .25em; transition: text-decoration-color .2s; }
+@media (hover: hover) { .site-footer nav a:hover { text-decoration-color: currentColor; } }
+.site-footer nav a:active { opacity: .7; }
+.site-footer .tagline { margin-top: clamp(56px, 8vw, 128px); font-size: clamp(1.25rem, 2vw, 2rem); }
+.site-footer .logo { display: block; margin-top: 18px; font-size: clamp(3rem, 14vw, 12rem); line-height: 1.1; }
+.site-footer .logo img { width: 100%; height: auto; }
+
+/* Where links stop: a section's own space above its heading is enough, so it may slide under the Header */
+.products, .reviews, .about { scroll-margin-top: calc(-1 * (var(--section-space) - 48px)); }
+.is-film .products { scroll-margin-top: calc(-1 * (var(--section-space) - 48px)); }
+.about { scroll-margin-top: -40px; }
+.benefits { scroll-margin-top: 14px; }
+.shelf { scroll-margin-top: 4px; }
+
+@media (max-width: 860px) {
+  .benefits ul { grid-template-columns: minmax(0, 1fr); gap: 44px; }
+  .benefits img { height: auto; aspect-ratio: 5 / 4; }
+  .about__words { grid-template-columns: minmax(0, 1fr); }
+  .site-footer__top { flex-direction: column; } .newsletter { flex: none; }
+  .site-footer nav ul { flex-flow: row wrap; align-items: flex-start; gap: 0 26px; }
+}
+@media (max-width: 560px) {
+  .review { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .review > img { width: auto; max-width: 100%; height: 130px; justify-self: start; }
+  .newsletter__row { flex-direction: column; } .newsletter input { flex: none; }
+}

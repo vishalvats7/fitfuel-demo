@@ -1,0 +1,46 @@
+/* Design C: a gym painted in the brand's blue, where only the products have other colors. New values for the shared styles.
+   Values: the designer's BUILD-NOTES.md.
+   --bar-h is the least height of the floating bar. --header-h is its real height: client/header.js raises it when large text needs
+   more. --under-bar is its bottom edge. */
+
+/* Each typeface has two files. The small one holds the letters of ordinary English, comes with the page, and is all that a visit needs.
+   The full one is asked for only when the page has a letter that the small one lacks. For the browser to join the two, their thickness
+   and width ranges must be the same, so a new thickness or width outside them needs new small files: scripts/early-fonts.py. */
+@font-face { font-family: Archivo; font-weight: 400 900; font-stretch: 100% 125%; font-display: swap; src: url("/assets/gym/fonts/archivo-latin-standard-normal.woff2") format("woff2"); }
+@font-face { font-family: Archivo; font-weight: 400 900; font-stretch: 100% 125%; font-display: swap; src: url("/assets/gym/fonts/archivo-early-normal.woff2") format("woff2"); unicode-range: U+20-7E, U+A0, U+A9, U+AE, U+B7, U+D7, U+E9, U+2013, U+2014, U+2018, U+2019, U+201C, U+201D, U+2026, U+2122; }
+@font-face { font-family: Archivo; font-style: italic; font-weight: 500 800; font-stretch: 112% 118%; font-display: swap; src: url("/assets/gym/fonts/archivo-latin-standard-italic.woff2") format("woff2"); }
+@font-face { font-family: Archivo; font-style: italic; font-weight: 500 800; font-stretch: 112% 118%; font-display: swap; src: url("/assets/gym/fonts/archivo-early-italic.woff2") format("woff2"); unicode-range: U+20-21, U+26-27, U+2C-2E, U+3F, U+41-5A, U+61-7A, U+A0, U+2019; }
+@font-face { font-family: "Martian Mono"; font-weight: 400 600; font-display: swap; src: url("/assets/gym/fonts/martian-mono-latin-wght-normal.woff2") format("woff2"); }
+@font-face { font-family: "Martian Mono"; font-weight: 400 600; font-display: swap; src: url("/assets/gym/fonts/martian-mono-early-normal.woff2") format("woff2"); unicode-range: U+20-7E, U+A0, U+A9, U+AE, U+B7, U+D7, U+E9, U+2013, U+2014, U+2018, U+2019, U+201C, U+201D, U+2026, U+2122; }
+
+:root {
+  --blue: #0055FF;
+  --wall: #1255E9;                    /* behind the film, and wherever a film picture is late or missing */
+  --ink: #070B18;
+  --ink-hover: #0055FF;
+  --slate: #484E60;
+  --off-white: #F1F1EC;
+  --white: #F1F1EC;
+  --quiet: #E4E5DF;
+  --quiet-light: #E4E5DF;
+  --placeholder: #E4E5DF;
+  --edge: rgb(7 11 24 / .14);
+  --edge-strong: #7C818F;
+
+  --font: Archivo, system-ui, sans-serif;
+  --numbers: "Martian Mono", ui-monospace, monospace;
+  --text-s: .9375rem;
+  --text-m: 1rem;
+
+  --bar-gap: 16px;
+  --bar-h: 60px;
+  --header-h: var(--bar-h);
+  --under-bar: calc(var(--bar-gap) + var(--header-h));
+  --gutter: clamp(18px, 3.4vw, 56px);
+  --section-space: clamp(88px, 13vw, 184px);
+
+  --ease: cubic-bezier(.16, 1, .3, 1);
+  --fast: .16s;
+  --slow: .3s;
+}
+@media (max-width: 560px) { :root { --bar-gap: 12px; --bar-h: 56px; } }
