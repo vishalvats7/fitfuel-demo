@@ -1,0 +1,64 @@
+▶ Header
+  ✔ links go to their sections, with the heading in view, at 375 px (FR-03) (4167.3731ms)
+  ✔ links go to their sections, with the heading in view, at 1440 px (FR-03) (2548.3431ms)
+  ✔ Footer links work the same way (19.4) (2265.3239ms)
+  ✔ phone menu opens and closes with click, Enter, Space and Escape (FR-04) (3550.309ms)
+  ✔ keeps the keyboard out of the page hidden behind the open menu (683.7815ms)
+  ✔ stays within 100 px on a 375 x 667 screen while scrolling (06.3) (1003.3144ms)
+✔ Header (14947.6563ms)
+▶ Hero and Categories
+  ✔ heading, sentence and button show without scrolling at 375 x 667 (07.1) (566.2551ms)
+  ✔ each band and card is a screen tall at 375 x 667 (08.8, 10.14, 10.15) (561.3581ms)
+  ✔ heading, sentence and button show without scrolling at 1440 x 900 (07.1) (584.9517ms)
+  ✔ each band and card is a screen tall at 1440 x 900 (08.8, 10.14, 10.15) (510.6284ms)
+  ✔ a band opens Products with its category (08.1) (2701.448ms)
+  ✔ a band rises when pointed at (1757.2867ms)
+✔ Hero and Categories (6682.731ms)
+▶ Products
+  ✔ starts with exactly four best sellers, then filters without a reload (FR-09) (1315.3916ms)
+  ✔ shows the second picture only while a mouse is over the picture (10.8 to 10.10) (1830.0424ms)
+  ✔ asks for second pictures only after the first load, only for cards on show, and never on touch screens (N08.1, 10.12) (2451.7853ms)
+  ✔ keeps the default picture when the second one fails (10.11) (905.4603ms)
+  ✔ Add to Cart counts, confirms and keeps focus, in under 200 ms (FR-11) (750.8336ms)
+  ✔ stops at 10 with a message (11.5) (748.2504ms)
+  ✔ a click before the products are ready still counts (1096.4681ms)
+  ✔ a sold-out card says so and has no button (12.4) (526.5395ms)
+  ✔ wraps a 60-character name at every width (10.6) (882.413ms)
+✔ Products (10508.4077ms)
+▶ Cart Drawer
+  ✔ changes quantity and totals, removes lines and moves focus (FR-21) (1487.9323ms)
+  ✔ shows the limit at 10 (11.5, 21.1) (542.4447ms)
+  ✔ closes with Close, Escape and a click outside, and returns focus (20.1, 20.2) (5157.6889ms)
+  ✔ keeps focus inside and the page still while open (20.2, 20.3) (1294.2581ms)
+  ✔ empty: Browse products closes it and goes to Products (21.6) (1557.6625ms)
+  ✔ has no checkout button, card field or address field (FR-22) (525.3826ms)
+  ✔ survives a reload in the same tab, and is empty in a new one (23.1) (1408.5492ms)
+  ✔ drops only the damaged part of a saved cart (23.4) and works with storage blocked (23.3) (1113.1638ms)
+✔ Cart Drawer (13088.4357ms)
+▶ Loading, empty and error states
+  ✔ products loading: four placeholders, and the section keeps its height (12.1) (1158.6132ms)
+  ✔ empty filter: a message, and a way back (12.2) (685.5271ms)
+  ✔ a real failure shows the error, keeps the saved cart, and "Try again" brings both back (12.3) (1468.5456ms)
+  ✔ error triggers: once, and twice (3635.3278ms)
+  ✔ a saved cart that is still loading never looks empty (23.2) (513.0011ms)
+  ✔ reviews loading, and none (FR-16) (1137.8911ms)
+  ✔ when every picture fails, all words and controls remain (03.4, 07.5, 08.5, 12.5) (921.5383ms)
+✔ Loading, empty and error states (9521.3644ms)
+▶ Newsletter
+  ✔ checks the address, confirms, and clears the field (FR-17, FR-18) (611.5323ms)
+  ✔ sends and stores nothing (18.3), and never runs or shows what was typed (N15.4) (1750.0883ms)
+  ✔ sends nothing even if the page script never arrives (1324.6572ms)
+✔ Newsletter (3686.7431ms)
+▶ Other pages and no JavaScript
+  ✔ an unknown address shows "Page not found" with a way home (FR-25) (454.0677ms)
+  ✔ with JavaScript off, all text and four best sellers show at 375 px (FR-26) (599.5509ms)
+  ✔ with JavaScript off, all text and four best sellers show at 1440 px (FR-26) (587.4351ms)
+✔ Other pages and no JavaScript (1641.4445ms)
+ℹ tests 42
+ℹ suites 7
+ℹ pass 42
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 61027.682

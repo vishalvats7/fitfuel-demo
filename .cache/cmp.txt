@@ -1,0 +1,67 @@
+
+> fitfuel-homepage@1.0.0 compare
+> node scripts/compare.mjs
+
+Compared with 03-design/home-page-v7.html
+7152 parts measured at 375 x 667, 390 x 844, 768 x 1024, 1024 x 768, 1440 x 900, 1920 x 1080
+0 differences
+
+390-1-header-hero: 0.00% of pixels differ clearly
+390-2-categories: 0.23% of pixels differ clearly
+390-3-products: 0.00% of pixels differ clearly
+390-4-benefits: 0.00% of pixels differ clearly
+390-5-about: 0.00% of pixels differ clearly
+390-6-reviews: 1.20% of pixels differ clearly; sizes 390x1241 and 390x1240
+390-7-newsletter: 2.29% of pixels differ clearly; sizes 390x471 and 390x472
+390-8-footer: 0.33% of pixels differ clearly
+390-9-cart: 0.01% of pixels differ clearly
+390-9-cart-empty: 0.00% of pixels differ clearly
+390-9-cart-limit: 0.00% of pixels differ clearly
+390-9-products-loading: 0.00% of pixels differ clearly
+390-9-products-error: 0.00% of pixels differ clearly
+390-9-products-empty: 0.00% of pixels differ clearly
+390-9-menu: 0.00% of pixels differ clearly
+1440-1-header-hero: 0.13% of pixels differ clearly
+1440-2-categories: 0.07% of pixels differ clearly
+1440-3-products: 0.00% of pixels differ clearly
+1440-4-benefits: 0.01% of pixels differ clearly
+1440-5-about: 0.73% of pixels differ clearly
+1440-6-reviews: 0.00% of pixels differ clearly
+1440-7-newsletter: 0.00% of pixels differ clearly
+1440-8-footer: 0.00% of pixels differ clearly
+1440-9-cart: 0.04% of pixels differ clearly
+1440-9-cart-empty: 0.02% of pixels differ clearly
+1440-9-cart-limit: 0.02% of pixels differ clearly
+1440-9-products-loading: 0.00% of pixels differ clearly
+1440-9-products-error: 0.00% of pixels differ clearly
+1440-9-products-empty: 0.00% of pixels differ clearly 
+...
+ 390-1-header-hero: 0.00% of pixels differ clearly
+390-2-categories: 0.23% of pixels differ clearly
+390-3-products: 0.00% of pixels differ clearly
+390-4-benefits: 0.00% of pixels differ clearly
+390-5-about: 0.00% of pixels differ clearly
+390-6-reviews: 1.20% of pixels differ clearly; sizes 390x1241 and 390x1240
+390-7-newsletter: 2.29% of pixels differ clearly; sizes 390x471 and 390x472
+390-8-footer: 0.33% of pixels differ clearly
+390-9-cart: 0.01% of pixels differ clearly
+390-9-cart-empty: 0.00% of pixels differ clearly
+390-9-cart-limit: 0.00% of pixels differ clearly
+390-9-products-loading: 0.00% of pixels differ clearly
+390-9-products-error: 0.00% of pixels differ clearly
+390-9-products-empty: 0.00% of pixels differ clearly
+390-9-menu: 0.00% of pixels differ clearly
+1440-1-header-hero: 0.13% of pixels differ clearly
+1440-2-categories: 0.07% of pixels differ clearly
+1440-3-products: 0.00% of pixels differ clearly
+1440-4-benefits: 0.01% of pixels differ clearly
+1440-5-about: 0.73% of pixels differ clearly
+1440-6-reviews: 0.00% of pixels differ clearly
+1440-7-newsletter: 0.00% of pixels differ clearly
+1440-8-footer: 0.00% of pixels differ clearly
+1440-9-cart: 0.04% of pixels differ clearly
+1440-9-cart-empty: 0.02% of pixels differ clearly
+1440-9-cart-limit: 0.02% of pixels differ clearly
+1440-9-products-loading: 0.00% of pixels differ clearly
+1440-9-products-error: 0.00% of pixels differ clearly
+1440-9-products-empty: 0.00% of pixels differ clearly

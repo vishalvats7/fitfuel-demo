@@ -1,0 +1,118 @@
+
+> fitfuel-homepage@1.0.0 test:browser
+> node --test --test-concurrency=1 "tests/browser/*.test.mjs"
+
+▶ Header
+  ✔ links go to their sections, with the heading in view, at 375 px (FR-03) (2993.0308ms)
+  ✔ links go to their sections, with the heading in view, at 1440 px (FR-03) (2372.1087ms)
+  ✔ Footer links work the same way (19.4) (2334.4474ms)
+  ✔ phone menu opens and closes with click, Enter, Space and Escape (FR-04) (3532.1264ms)
+  ✔ keeps the keyboard out of the page hidden behind the open menu (592.3958ms)
+  ✔ stays within 100 px on a 375 x 667 screen while scrolling (06.3) (768.5797ms)
+✔ Header (12874.8925ms)
+▶ Hero and Categories
+  ✔ heading, sentence and button show without scrolling at 375 x 667 (07.1) (465.0706ms)
+  ✔ each band and card is a screen tall at 375 x 667 (08.8, 10.14, 10.15) (450.736ms)
+  ✔ heading, sentence and button show without scrolling at 1440 x 900 (07.1) (499.1608ms)
+  ✔ each band and card is a screen tall at 1440 x 900 (08.8, 10.14, 10.15) (444.4602ms)
+  ✔ a band opens Products with its category (08.1) (2682.5656ms)
+  ✔ a band rises when pointed at (1682.2419ms)
+✔ Hero and Categories (6224.9075ms)
+▶ Products
+  ✔ starts with exactly four best sellers, then filters without a reload (FR-09) (1161.9215ms)
+  ✔ shows the second picture only while a mouse is over the picture (10.8 to 10.10) (1608.1801ms)
+  ✔ asks for second pictures only after the first load, only for cards on show, and never on touch screens (N08.1, 10.12) (2257.0324ms)
+  ✔ keeps the default picture when the second one fails (10.11) (845.6683ms)
+  ✔ Add to Cart counts, confirms and keeps focus, in under 200 ms (FR-11) (675.2108ms)
+  ✔ stops at 10 with a message (11.5) (670.8424ms)
+  ✔ a click before the products are ready still counts (1076.3599ms)
+  ✔ a sold-out card says so and has no button (12.4) (491.3484ms)
+  ✔ wraps a 60-character name at every width (10.6) (623.5885ms)
+✔ Products (9411.1386ms)
+▶ Cart Drawer
+  ✔ changes quantity and totals, removes lines and moves focus (FR-21) (1442.6239ms)
+  ✔ shows the limit at 10 (11.5, 21.1) (479.632ms)
+  ✔ closes with Close, Escape and a click outside, and returns focus (20.1, 20.2) (3020.0557ms)
+  ✔ keeps focus inside and the page still while open (20.2, 20.3) (1189.8316ms)
+  ✔ empty: Browse products closes it and goes to Products (21.6) (1287.9876ms)
+  ✔ has no checkout button, card field or address field (FR-22) (486.2931ms)
+  ✔ survives a reload in the same tab, and is empty in a new one (23.1) (1290.5724ms)
+  ✔ drops only the damaged part of a saved cart (23.4) and works with storage blocked (23.3) (984.334ms)
+✔ Cart Drawer (10182.175ms)
+▶ Loading, empty and error states
+  ✔ products loading: four placeholders, and the section keeps its height (12.1) (1074.4748ms)
+  ✔ empty filter: a message, and a way back (12.2) (680.3067ms)
+  ✔ a real failure shows the error, keeps the saved cart, and "Try again" brings both back (12.3) (1441.4959ms)
+  ✔ error triggers: once, and twice (3618.5962ms)
+  ✔ a saved cart that is still loading never looks empty (23.2) (475.4942ms)
+  ✔ reviews loading, and none (FR-16) (1066.314ms)
+  ✔ when every picture fails, all words and controls remain (03.4, 07.5, 08.5, 12.5) (869.446ms)
+✔ Loading, empty and error states (9226.8939ms)
+▶ Newsletter
+  ✔ checks the address, confirms, and clears the field (FR-17, FR-18) (578.3292ms)
+  ✔ sends and stores nothing (18.3), and never runs or shows what was typed (N15.4) (1682.529ms)
+  ✔ sends nothing even if the page script never arrives (1294.6249ms)
+✔ Newsletter (3555.8906ms)
+▶ Other pages and no JavaScript
+  ✔ an unknown address shows "Page not found" with a way home (FR-25) (423.6495ms)
+  ✔ with JavaScript off, all text and four best sellers show at 375 px (FR-26) (563.9844ms)
+  ✔ with JavaScript off, all text and four best sellers show at 1440 px (FR-26) (568.8049ms)
+✔ Other pages and no JavaScript (1556.7942ms)
+▶ accessibility scan (N05.1)
+  ✔ 375 px, page (1430.1101ms)
+  ✔ 375 px, cart-open (1262.6903ms)
+  ✔ 375 px, cart-3,cart-open (1228.2553ms)
+  ✔ 375 px, limit,cart-open (1208.3211ms)
+  ✔ 375 px, products-loading (1276.2854ms)
+  ✔ 375 px, products-empty (1383.8187ms)
+  ✔ 375 px, products-error (1354.8615ms)
+  ✔ 375 px, sold-out (1394.4768ms)
+  ✔ 375 px, reviews-loading (1301.9209ms)
+  ✔ 375 px, cart-loading (1185.2657ms)
+  ✔ 375 px, form messages, message under the cart and page not found (3159.6476ms)
+  ✔ 1440 px, page (1346.5612ms)
+  ✔ 1440 px, cart-open (1202.396ms)
+  ✔ 1440 px, cart-3,cart-open (1234.0005ms)
+  ✔ 1440 px, limit,cart-open (1217.9014ms)
+  ✔ 1440 px, products-loading (1256.4165ms)
+  ✔ 1440 px, products-empty (1271.398ms)
+  ✔ 1440 px, products-error (1295.3973ms)
+  ✔ 1440 px, sold-out (1327.6121ms)
+  ✔ 1440 px, reviews-loading (1322.8922ms)
+  ✔ 1440 px, cart-loading (1213.5207ms)
+  ✔ 1440 px, form messages, message under the cart and page not found (3168.127ms)
+  ✔ 375 px, menu open (1245.7509ms)
+✔ accessibility scan (N05.1) (33570.0344ms)
+▶ layout
+  ✔ no sideways scrolling at 320 px, also at 200% text (N12.1, N05.6) (1503.8395ms)
+  ✔ no sideways scrolling at 375 px, also at 200% text (N12.1, N05.6) (1539.8356ms)
+  ✔ no sideways scrolling at 390 px, also at 200% text (N12.1, N05.6) (1532.68ms)
+  ✔ no sideways scrolling at 768 px, also at 200% text (N12.1, N05.6) (1486.2539ms)
+  ✔ no sideways scrolling at 1024 px, also at 200% text (N12.1, N05.6) (1509.1736ms)
+  ✔ no sideways scrolling at 1440 px, also at 200% text (N12.1, N05.6) (1487.8282ms)
+  ✔ no sideways scrolling at 1920 px, also at 200% text (N12.1, N05.6) (1533.2817ms)
+  ✔ focus is always visible and never fully under the Header (N05.2, 06.2) (1145.1098ms)
+✔ layout (11738.9769ms)
+▶ motion (FR-28, NFR-06)
+  ✔ nothing lasts longer than 400 ms (2345.8048ms)
+  ✔ nothing moves with "reduce motion" on (2289.4701ms)
+✔ motion (FR-28, NFR-06) (4635.548ms)
+▶ loading (NFR-07, NFR-08)
+  ✔ first load at 375 px on a 2x screen is under 1.5 MB, shows quickly and does not shift (3860.6426ms)
+  ℹ a 2x screen: 0.52 MB in 33 requests (Document 45 KB, Script 42 KB, Font 60 KB, Stylesheet 42 KB, Image 325 KB, Fetch 7 KB, Other 2 KB); largest paint 1196 ms (); layout shift 0.0004
+  ✔ first load at 375 px on a 3x screen is under 1.5 MB, shows quickly and does not shift (5066.0149ms)
+  ℹ a 3x screen: 0.77 MB in 33 requests (Document 45 KB, Script 42 KB, Font 60 KB, Stylesheet 42 KB, Image 576 KB, Fetch 7 KB, Other 2 KB); largest paint 1220 ms (); layout shift 0.0004
+✔ loading (NFR-07, NFR-08) (8927.0516ms)
+▶ privacy and safety
+  ✔ a full visit makes no outside request, sets no cookie, stores only the cart and logs no problem (NFR-14) (2724.4553ms)
+  ✔ every link has a real target (24.2) (452.6873ms)
+  ✔ the server stays inside dist/ and answers this computer only (27.4833ms)
+✔ privacy and safety (3204.9472ms)
+ℹ tests 80
+ℹ suites 12
+ℹ pass 80
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 116271.6713

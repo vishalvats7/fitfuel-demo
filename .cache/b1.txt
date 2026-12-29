@@ -1,0 +1,90 @@
+▶ Header
+  ✔ links go to their sections, with the heading in view, at 375 px (FR-03) (3868.5251ms)
+  ✔ links go to their sections, with the heading in view, at 1440 px (FR-03) (3067.8503ms)
+  ✔ Footer links work the same way (19.4) (2701.6568ms)
+  ✔ phone menu opens and closes with click, Enter, Space and Escape (FR-04) (3803.6617ms)
+  ✔ keeps the keyboard out of the page hidden behind the open menu (850.0203ms)
+  ✔ stays within 100 px on a 375 x 667 screen while scrolling (06.3) (938.2545ms)
+✔ Header (16135.7356ms)
+▶ Hero and Categories
+  ✔ heading, sentence and button show without scrolling at 375 x 667 (07.1) (754.7072ms)
+  ✔ each band and card is a screen tall at 375 x 667 (08.8, 10.14, 10.15) (664.3972ms)
+  ✔ heading, sentence and button show without scrolling at 1440 x 900 (07.1) (787.4965ms)
+  ✔ each band and card is a screen tall at 1440 x 900 (08.8, 10.14, 10.15) (711.0363ms)
+  ✔ a band opens Products with its category (08.1) (3100.3472ms)
+  ✔ a band rises when pointed at (1944.5754ms)
+✔ Hero and Categories (7963.5325ms)
+▶ Products
+  ✔ starts with exactly four best sellers, then filters without a reload (FR-09) (1501.8708ms)
+  ✖ shows the second picture only while a mouse is over the picture (10.8 to 10.10) (1718.4551ms)
+  ✔ asks for second pictures only after the first load, only for cards on show, and never on touch screens (N08.1, 10.12) (2719.8201ms)
+  ✔ keeps the default picture when the second one fails (10.11) (1030.7293ms)
+  ✔ Add to Cart counts, confirms and keeps focus, in under 200 ms (FR-11) (975.6793ms)
+  ✔ stops at 10 with a message (11.5) (938.0179ms)
+  ✔ a click before the products are ready still counts (1305.926ms)
+  ✔ a sold-out card says so and has no button (12.4) (839.7926ms)
+  ✔ wraps a 60-character name at every width (10.6) (1309.8639ms)
+✖ Products (12341.6047ms)
+▶ Cart Drawer
+  ✔ changes quantity and totals, removes lines and moves focus (FR-21) (1947.8288ms)
+  ✔ shows the limit at 10 (11.5, 21.1) (1086.8408ms)
+  ✔ closes with Close, Escape and a click outside, and returns focus (20.1, 20.2) (3283.04ms)
+  ✔ keeps focus inside and the page still while open (20.2, 20.3) (1759.2259ms)
+  ✔ empty: Browse products closes it and goes to Products (21.6) (1569.8359ms)
+  ✔ has no checkout button, card field or address field (FR-22) (760.5936ms)
+  ✔ survives a reload in the same tab, and is empty in a new one (23.1) (1854.5294ms)
+  ✔ drops only the damaged part of a saved cart (23.4) and works with storage blocked (23.3) (1417.0704ms)
+✔ Cart Drawer (13680.5901ms)
+▶ Loading, empty and error states
+  ✔ products loading: four placeholders, and the section keeps its height (12.1) (1691.0622ms)
+  ✔ empty filter: a message, and a way back (12.2) (1139.2362ms)
+  ✔ a real failure shows the error, keeps the saved cart, and "Try again" brings both back (12.3) (2591.313ms)
+  ✔ error triggers: once, and twice (4390.827ms)
+  ✔ a saved cart that is still loading never looks empty (23.2) (747.8776ms)
+  ✔ reviews loading, and none (FR-16) (1622.8732ms)
+  ✔ when every picture fails, all words and controls remain (03.4, 07.5, 08.5, 12.5) (1151.8139ms)
+✔ Loading, empty and error states (13336.5538ms)
+▶ Newsletter
+  ✔ checks the address, confirms, and clears the field (FR-17, FR-18) (1224.1726ms)
+  ✔ sends and stores nothing (18.3), and never runs or shows what was typed (N15.4) (2250.537ms)
+  ✔ sends nothing even if the page script never arrives (1594.318ms)
+✔ Newsletter (5070.4028ms)
+▶ Other pages and no JavaScript
+  ✔ an unknown address shows "Page not found" with a way home (FR-25) (736.5711ms)
+  ✔ with JavaScript off, all text and four best sellers show at 375 px (FR-26) (830.5897ms)
+  ✔ with JavaScript off, all text and four best sellers show at 1440 px (FR-26) (872.2295ms)
+✔ Other pages and no JavaScript (2441.0238ms)
+ℹ tests 42
+ℹ suites 7
+ℹ pass 41
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 72514.6611
+
+✖ failing tests:
+
+test at tests\browser\behavior.test.mjs:123:3
+✖ shows the second picture only while a mouse is over the picture (10.8 to 10.10) (1718.4551ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      height: 852,
+      width: 316.078125,
+      x: 51.828125,
+  +   y: 289.84375
+  -   y: 285.84375
+    }
+  
+      at TestContext.<anonymous> (file:///F:/Claude/Projects/Testing%201/04-code/tests/browser/behavior.test.mjs:132:12)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { x: 51.828125, y: 289.84375, width: 316.078125, height: 852 },
+    expected: { x: 51.828125, y: 285.84375, width: 316.078125, height: 852 },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

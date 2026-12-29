@@ -1,0 +1,11 @@
+import { chromium } from 'playwright-core';
+import sharp from 'sharp';
+import { createSite } from '../server.mjs';
+const site=createSite(); await new Promise(r=>site.listen(0,'127.0.0.1',r)); const url=`http://127.0.0.1:${site.address().port}`;
+const b=await chromium.launch({channel:'chrome'});
+const go=async(q,w,h,o={})=>{const c=await b.newContext({viewport:{width:w,height:h},reducedMotion:'reduce',...o});const p=await c.newPage();await p.goto(url+q);await p.waitForTimeout(600);return p};
+let p=await go('/?state=pictures-fail',1440,900); await p.evaluate(()=>document.querySelector('.site-header').style.position='static'); await p.waitForTimeout(400); await sharp(await p.screenshot({fullPage:true})).resize({width:720}).toFile('.cache/broken.png');
+p=await go('/',1440,900); await p.locator('.add-button').first().click(); await p.waitForTimeout(400); await p.locator('.product-card__media').nth(1).hover(); await p.waitForTimeout(500); await p.screenshot({path:'.cache/hover.png'});
+p=await go('/none',1440,900); await p.screenshot({path:'.cache/404.png'});
+p=await go('/none',375,667); await p.screenshot({path:'.cache/404p.png'});
+await b.close(); site.close(); site.closeAllConnections();

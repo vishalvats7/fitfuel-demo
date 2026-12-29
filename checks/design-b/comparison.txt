@@ -1,0 +1,30 @@
+Compared with 03-design/ai-studio-concept/concept.html
+Each picture: concept, build, difference
+
+390-1-scene-000: 0.00% of pixels differ clearly
+390-1-scene-025: 3.31% of pixels differ clearly
+390-1-scene-050: 3.94% of pixels differ clearly
+390-1-scene-075: 0.30% of pixels differ clearly
+390-1-scene-100: 1.55% of pixels differ clearly
+390-2-products: 2.41% of pixels differ clearly; sizes 390x1020 and 390x1032
+390-3-benefits: 0.01% of pixels differ clearly
+390-4-about: 0.01% of pixels differ clearly
+390-5-reviews: 0.09% of pixels differ clearly
+390-6-newsletter: 0.00% of pixels differ clearly
+390-7-footer: 3.20% of pixels differ clearly; sizes 390x326 and 390x327
+390-8-cart: 0.01% of pixels differ clearly
+390-8-cart-empty: 4.83% of pixels differ clearly
+390-9-menu: 62.01% of pixels differ clearly
+1440-1-scene-000: 0.05% of pixels differ clearly
+1440-1-scene-025: 1.60% of pixels differ clearly
+1440-1-scene-050: 0.59% of pixels differ clearly
+1440-1-scene-075: 1.25% of pixels differ clearly
+1440-1-scene-100: 0.11% of pixels differ clearly
+1440-2-products: 0.49% of pixels differ clearly
+1440-3-benefits: 0.20% of pixels differ clearly
+1440-4-about: 0.11% of pixels differ clearly
+1440-5-reviews: 0.74% of pixels differ clearly; sizes 1440x763 and 1440x762
+1440-6-newsletter: 0.35% of pixels differ clearly
+1440-7-footer: 1.46% of pixels differ clearly; sizes 1440x444 and 1440x446
+1440-8-cart: 0.00% of pixels differ clearly
+1440-8-cart-empty: 1.26% of pixels differ clearly
